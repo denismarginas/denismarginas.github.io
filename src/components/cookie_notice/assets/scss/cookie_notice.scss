@@ -6,6 +6,7 @@
   --cookie-notice-line: var(--dm-color-primary-200);
   --cookie-notice-track: var(--dm-color-primary-200);
   --cookie-notice-track-on: var(--dm-color-primary);
+  --cookie-notice-cookie: var(--dm-color-primary-500);
 
   position: fixed;
   left: var(--dm-spacing-sm);
@@ -14,7 +15,7 @@
   display: grid;
   gap: var(--dm-spacing-xs);
   width: min(560px, calc(100vw - var(--dm-spacing-sm) * 2));
-  padding: var(--dm-spacing-xs) var(--dm-spacing-xs) var(--dm-spacing-xs) var(--dm-spacing-sm);
+  padding: var(--dm-spacing-xs) var(--dm-spacing-sm);
   border: 1px solid var(--dm-color-primary-300);
   border-radius: var(--dm-radius-md);
   background-color: var(--dm-color-primary-50);
@@ -30,6 +31,7 @@
     --cookie-notice-line: var(--dm-color-primary-700);
     --cookie-notice-track: var(--dm-color-primary-700);
     --cookie-notice-track-on: var(--dm-color-primary-400);
+    --cookie-notice-cookie: var(--dm-color-primary-400);
 
     border-color: var(--dm-color-primary-700);
     background-color: var(--dm-color-primary-900);
@@ -69,14 +71,48 @@
   }
 }
 
-.cookie-notice-actions {
+.cookie-notice-intro {
   display: flex;
   align-items: center;
-  gap: var(--dm-spacing-xxs);
+  gap: var(--dm-spacing-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.cookie-notice-cookie {
   flex: none;
+  width: 32px;
+  height: 32px;
+  @include svg-color(var(--cookie-notice-cookie));
 
   @media (max-width: 480px) {
-    > .cookie-notice-accept {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.cookie-notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--dm-spacing-xxs);
+  flex: none;
+  width: 100px;
+
+  > .cookie-notice-reject {
+    flex: 1;
+  }
+
+  > .cookie-notice-accept {
+    flex: 1 0 100%;
+  }
+
+  @media (max-width: 480px) {
+    flex-wrap: nowrap;
+    width: auto;
+
+    > .cookie-notice-accept,
+    > .cookie-notice-reject {
       flex: 1;
       min-height: 36px;
     }
@@ -92,9 +128,9 @@
   padding-inline: var(--dm-spacing-xxs);
 
   > svg.cookie-notice-icon {
-    width: 14px;
-    height: 14px;
-    min-height: 14px;
+    width: var(--dm-font-size-sm);
+    height: var(--dm-font-size-sm);
+    min-height: 0;
     transition: transform 0.3s ease;
   }
 
@@ -103,8 +139,30 @@
   }
 }
 
-.cookie-notice-accept {
+.cookie-notice-accept,
+.cookie-notice-reject {
   white-space: nowrap;
+}
+
+.cookie-notice-accept {
+  [mode="light"] &,
+  & {
+    color: var(--dm-color-primary-800);
+    background-color: var(--dm-color-primary-200);
+    border-color: var(--dm-color-primary-600);
+  }
+
+  [mode="dark"] & {
+    color: var(--dm-color-primary-100);
+    background-color: var(--dm-color-primary-600);
+    border-color: var(--dm-color-primary-400);
+  }
+
+  &:hover {
+    color: var(--dm-color-primary-100);
+    border-color: var(--dm-color-primary-600);
+    background-color: var(--dm-color-primary-500);
+  }
 }
 
 .cookie-notice .cookie-notice-text {

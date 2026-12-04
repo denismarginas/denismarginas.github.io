@@ -2,7 +2,7 @@
   "name": "anchor_index",
   "title": "Anchor Index",
   "summary": "On-this-page links that jump to sections and mark the one in view.",
-  "description": "List of links to sections of the page (\"on this page\"): optional title, items with an id, a text and an optional date. Clicking jumps to the section; the section in view is marked aria-current=\"true\" (anchor_index.js). Sections of the page that are not in the list are ignored. Used in project asides and by social_post_listing.",
+  "description": "List of links to sections of the page (\"on this page\"): optional title, items with an id, a text, an optional date and an optional image (a small thumbnail before the text). Clicking jumps to the section; the section in view is marked aria-current=\"true\" (anchor_index.js). Sections of the page that are not in the list are ignored. \"label\" sets the aria-label. With \"spy\": false the links are not marked on scroll (case_study_explorer marks the selected tab itself). Used in project asides, by social_post_listing and by case_study_explorer.",
   "assets": {
     "php": [
       "assets/php/anchor_index.php"
@@ -21,6 +21,7 @@
     ]
   },
   "dependencies": [
+    "image",
     "theme"
   ]
 }

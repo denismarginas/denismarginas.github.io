@@ -22,6 +22,7 @@ class block_highlight
 
         $shared = array_intersect_key($data, array_flip(self::PASSTHROUGH));
         if (($data['layout'] ?? '') === 'case_study') return self::case_study($data, $title, $shared);
+        if (($data['layout'] ?? '') === 'case_panel') return self::case_panel($data, $title, $shared);
 
         $mediaItems = self::media($data, $shared);
         $text = self::text((string) ($data['text'] ?? ''));
@@ -221,22 +222,27 @@ class block_highlight
                 : utility_project_media::text('case_study_label', 'Case study');
         }
 
-        if ($mediaCount === 1 && trim($media) !== '' && $textFull === '') [$text, $textFull] = self::split_text($text);
-        $textUnderMedia = $mediaCount === 1 && trim($media) !== '' && $textFull !== '';
+        $wide = ($data['case_layout'] ?? '') === 'wide' && trim($media) !== '';
+        if (!$wide && $mediaCount === 1 && trim($media) !== '' && $textFull === '') [$text, $textFull] = self::split_text($text);
+        $textUnderMedia = !$wide && $mediaCount === 1 && trim($media) !== '' && $textFull !== '';
 
         $titleClass = in_array($data['title_class'] ?? '', ['title-primary', 'title-secondary', 'title-tertiary'], true) ? $data['title_class'] : 'title-secondary';
 
         $classes = ['block-highlight-case'];
         if ($media === '') $classes[] = 'block-highlight-case-no-media';
         if ($media === '' && mb_strlen(strip_tags($text . $textFull)) > self::SPLIT_LENGTH) $classes[] = 'block-highlight-case-text-columns';
+        if ($wide) $classes[] = 'block-highlight-case-wide';
         if (($data['flip'] ?? false) === true) $classes[] = 'block-highlight-case-flip';
 
-        $body = '<div class="block-highlight-case-body block-paragraph-card block-paragraph-card-fill">'
-            . ($label !== '' ? '<span class="block-highlight-case-label text-label">' . self::esc($label) . '</span>' : '')
-            . '<' . $tag . ' class="block-highlight-case-title ' . self::esc($titleClass) . ' title-divider">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8', false) . '</' . $tag . '>'
-            . ($text !== '' ? '<p class="block-highlight-case-text">' . $text . '</p>' : '')
+        $head = ($label !== '' ? '<span class="block-highlight-case-label text-label">' . self::esc($label) . '</span>' : '')
+            . '<' . $tag . ' class="block-highlight-case-title ' . self::esc($titleClass) . ' title-divider">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8', false) . '</' . $tag . '>';
+        $content = ($text !== '' ? '<p class="block-highlight-case-text">' . $text . '</p>' : '')
             . ($textFull !== '' && !$textUnderMedia ? '<p class="block-highlight-case-text">' . $textFull . '</p>' : '')
-            . $tags
+            . $tags;
+        $body = '<div class="block-highlight-case-body block-paragraph-card block-paragraph-card-fill">'
+            . ($wide
+                ? '<div class="block-highlight-case-head">' . $head . '</div><div class="block-highlight-case-content">' . $content . '</div>'
+                : $head . $content)
             . '</div>';
         if ($textUnderMedia) $media .= '<p class="block-highlight-case-media-text">' . $textFull . '</p>';
 
@@ -253,6 +259,54 @@ class block_highlight
             'variant' => $data['variant'] ?? '',
             'children' => $html,
         ]);
+    }
+
+    private static function case_panel(array $data, string $title, array $shared): string
+    {
+        $post = is_array($data['post_current_data'] ?? null) ? $data['post_current_data'] : [];
+        [$media] = self::case_media($data, $post, $shared, $title);
+        $text = self::text((string) ($data['text'] ?? ''));
+        $textFull = self::text((string) ($data['text_full'] ?? ''));
+        $tags = self::tags($data);
+        $children = self::children($data, $shared);
+        if (trim($media) === '' && $text === '' && $textFull === '' && $tags === '' && $children === '') return '';
+
+        $tag = strtolower(trim((string) ($data['tag'] ?? 'h3')));
+        if (!in_array($tag, self::TAGS, true)) $tag = 'h3';
+        $label = trim((string) ($data['label'] ?? ''));
+
+        $head = ($label !== '' ? '<span class="block-highlight-panel-label text-label">' . self::esc($label) . '</span>' : '')
+            . '<' . $tag . ' class="block-highlight-panel-title title-divider">' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8', false) . '</' . $tag . '>'
+            . $tags;
+        $content = self::panel_text($data, $text, $textFull);
+
+        return '<div class="block-highlight-panel' . (trim($media) === '' ? ' block-highlight-panel-no-media' : '') . '">'
+            . (trim($media) !== '' ? '<div class="block-highlight-panel-media">' . $media . '</div>' : '')
+            . '<div class="block-highlight-panel-copy">'
+            . '<div class="block-highlight-panel-head">' . $head . '</div>'
+            . ($content !== '' ? '<div class="block-highlight-panel-content">' . $content . '</div>' : '')
+            . '</div>'
+            . ($children !== '' ? str_replace('class="block-highlight-children"', 'class="block-highlight-panel-children"', $children) : '')
+            . '</div>';
+    }
+
+    private static function panel_text(array $data, string $text, string $textFull): string
+    {
+        $collapse = $data['collapse'] ?? false;
+        if ($collapse === false || $collapse === null || $collapse === '' || ($text === '' && $textFull === '')) {
+            return ($text !== '' ? '<p class="block-highlight-panel-text">' . $text . '</p>' : '')
+                . ($textFull !== '' ? '<p class="block-highlight-panel-text">' . $textFull . '</p>' : '');
+        }
+
+        $full = $text . ($text !== '' && $textFull !== '' ? '<br><br>' : '') . $textFull;
+        $params = ['text' => $full, 'class' => 'block-highlight-panel-text'];
+        if (is_int($collapse) || (is_string($collapse) && ctype_digit($collapse))) {
+            $params['max_chars'] = (int) $collapse;
+        } else {
+            $paragraphs = preg_split('#(?:<br>\s*){2,}#', $full) ?: [$full];
+            $params['short'] = $textFull !== '' && $text !== '' ? $text : $paragraphs[0];
+        }
+        return (string) PlatformComponentRenderer::render('text_collapse', $params);
     }
 
     private static function case_media(array $data, array $post, array $shared, string $title): array

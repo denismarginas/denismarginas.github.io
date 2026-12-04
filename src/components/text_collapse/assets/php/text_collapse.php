@@ -14,15 +14,21 @@ class text_collapse
         $extra = $class !== '' ? ' ' . self::e($class) : '';
 
         $plain = self::plain($raw, !$escape);
-        if (mb_strlen($plain) <= $max) {
+        $shortHtml = is_scalar($data['short'] ?? null) ? trim((string) $data['short']) : '';
+        if ($shortHtml !== '') {
+            if (self::plain($shortHtml, !$escape) === $plain) {
+                return '<div class="text-collapse text-collapse-static' . $extra . '">' . $full . '</div>';
+            }
+            $shortHtml = $escape ? nl2br(self::e($shortHtml)) : $shortHtml;
+        } elseif (mb_strlen($plain) <= $max) {
             return '<div class="text-collapse text-collapse-static' . $extra . '">' . $full . '</div>';
+        } else {
+            $shortHtml = nl2br(self::e(rtrim(mb_substr($plain, 0, $max - 3)) . '...'));
         }
-
-        $short = rtrim(mb_substr($plain, 0, $max - 3)) . '...';
 
         return PlatformTemplateRenderer::render([
             'extra_class' => $extra,
-            'short' => nl2br(self::e($short)),
+            'short' => $shortHtml,
             'full' => $full,
             'icon' => self::icon($data),
             'more' => self::e(is_scalar($data['more_label'] ?? null) ? (string) $data['more_label'] : PlatformTextService::ui('show_more', 'Show More')),

@@ -153,7 +153,6 @@
     if (!notice) return;
 
     var toggle = notice.querySelector('[data-cookie-notice-toggle]');
-    var accept = notice.querySelector('[data-cookie-notice-accept]');
     var save = notice.querySelector('[data-cookie-notice-save]');
 
     if (toggle) {
@@ -163,9 +162,16 @@
       });
     }
 
-    notice.querySelectorAll('[data-cookie-notice-accept], [data-cookie-notice-close]').forEach(function (button) {
+    notice.querySelectorAll('[data-cookie-notice-accept]').forEach(function (button) {
       button.addEventListener('click', function () {
         set({ analytics: true });
+        hide(notice);
+      });
+    });
+
+    notice.querySelectorAll('[data-cookie-notice-reject], [data-cookie-notice-close]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        set({ analytics: false });
         hide(notice);
       });
     });

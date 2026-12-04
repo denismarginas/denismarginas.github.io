@@ -2,7 +2,7 @@
   "name": "text_collapse",
   "title": "Text Collapse",
   "summary": "Long text with Show More / Show Less.",
-  "description": "Long text shortened to its first max_chars - 3 characters + \"...\" with a Show More / Show Less button that expands / collapses the full text (text_collapse.js). Shorter texts are rendered as they are, without a button. Reusable anywhere (video_listing descriptions, ...).",
+  "description": "Long text shortened to its first max_chars - 3 characters + \"...\" with a Show More / Show Less button that expands / collapses the full text (text_collapse.js). Shorter texts are rendered as they are, without a button. With \"short\" (html or text, escaped like \"text\") that exact part is shown collapsed instead of the first max_chars characters (e.g. only the first paragraph). Reusable anywhere (video_listing descriptions, ...).",
   "assets": {
     "php": [
       "assets/php/text_collapse.php"

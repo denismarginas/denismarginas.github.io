@@ -480,6 +480,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat în PrestaShop 1.7 pentru unelte, piese de mașini și echipamente agricole și industriale. Am personalizat în mod semnificativ tema folosind HTML, CSS și JavaScript, iar produsele care nu pot fi comandate online au două butoane: unul pentru a suna și unul pentru a solicita detalii prin e-mail. Formularul de contact a fost creat prin editarea TPL, HTML și CSS în jurul formularului Contact Form 7. Produsele au fost importate din site-ul anterior WordPress prin CSV, iar magazinul rămâne conectat permanent la piața eMAG prin intermediul unui modul de feed API."
                     }
@@ -814,6 +815,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu PrestaShop 1.7, care funcționează ca un catalog de produse. În loc de un coș de cumpărături, fiecare produs are butoane pentru contact telefonic și prin e-mail, plus un buton WhatsApp, al cărui mesaj se schimbă la anumite intervale. Formularul de contact a fost creat prin editarea TPL, HTML și CSS în jurul formularului Contact Form 7, iar formularul de cerere completează automat detaliile clientului și numele produsului. Magazinul utilizează modulele Prestashop Addons, cum ar fi JoliSearch și Amazing Gallery, și exportă produsele ca un feed printr-un script PHP personalizat."
                     }
@@ -837,6 +839,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "grid_wide": true,
                             "title": "Formular de cerere completat automat",
                             "image": "highlights/auto-filled-request-form/prestashop-ctf7-autocomplet-data.webp",
                             "text": "Acesta este modul Contact Form 7, dar modificat (cu PHP, TPL și JavaScript), astfel încât să preia datele utilizatorului: nume, adresă de e-mail, număr de telefon și să le completeze automat în formular. Pe pagina produsului, este afișat un buton pentru a solicita o ofertă, și acesta afișează formularul, completând automat câmpul de mesaj cu un text care conține numele produsului pentru care doresc să primesc o ofertă: nume_produs.",
@@ -1005,6 +1008,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "165 de fotografii și 8 videoclipuri create pentru produsele și platformele de social media ale Agromir: bannere de produs și imagini promoționale, clipuri video scurte care prezintă gama de produse, precum și animație 3D a anvelopelor realizată în Blender și randată cu Eevee."
                     }
@@ -1015,6 +1019,8 @@
                         "data": {
                             "title": "Reclamă video cu prezentare minimalistă de produse",
                             "slider": "highlights/media-video-editing/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "video": "src/content/vid/projects/agromir-media/videos_1/agromir_7_advertisement.webm",
                             "text": "Anunț video creat de la zero, pentru a prezenta categoriile de produse sau serviciile într-un mod concis și minimalist. Utilizând acest șablon video, am creat patru videoclipuri pentru patru companii diferite, adaptând produsele, culorile și identitatea vizuală pentru fiecare dintre ele.",
                             "tags_title": "Software utilizat",
@@ -1031,6 +1037,8 @@
                         "data": {
                             "title": "Animație 3D pentru anvelope",
                             "slider": "highlights/media-3d-tire-animation/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "video": "src/content/vid/projects/agromir-media/videos_2/agromir_5_advertisement.webm",
                             "text": "O animație simplă, dar dinamică, creată în Blender, care include un model 3D gratuit de anvelopă de mașină, care cade elegant de sus spre pământ. Scena este randată folosind Eevee pentru imagini de înaltă calitate și cu o mișcare fluidă a camerei, care se apropie treptat de obiectul în mișcare, creând un efect cinematografic – ideal pentru o reclamă video.",
                             "tags": [
@@ -1357,6 +1365,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu ajutorul PrestaShop 1.7, specializat în rochii pentru fete. Clienții pot plăti prin card folosind modulul PayU. Am creat formularul de contact personalizând tema, HTML și CSS, și am integrat o pagină WordPress cu Contact Form 7. De asemenea, am gestionat optimizarea SEO pentru magazin."
                     }
@@ -1369,6 +1378,7 @@
                             "slider": "highlights/seo-optimization/",
                             "case_media": "slider",
                             "show_numbers": false,
+                            "text": "Optimizare SEO pentru indexare pe Google, Bing și alte motoare de căutare: titluri și descrieri meta, titluri și URL-uri curate, texte alternative pentru imagini și o hartă a site-ului, plus încărcare mai rapidă, cu imagini, CSS și JavaScript optimizate. Verificat cu Google Lighthouse: 92 pentru SEO, 85 pentru performanță și 93 pentru bune practici.",
                             "tags": [
                                 "SEO",
                                 "Google Lighthouse"
@@ -2034,6 +2044,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "151 fotografii și 4 videoclipuri create pentru platformele de social media ale Bus-Vip: bannere promoționale în format pătrat, lat și ultra-lat, plus reclame video animate, inclusiv animații de hărți care arată cele mai utilizate rute de transport și animații cu mașini, realizate în After Effects și Sony Vegas Pro."
                     }
@@ -2044,6 +2055,8 @@
                         "data": {
                             "title": "Reclamă video cu animație pe hartă",
                             "slider": "highlights/media-video-editing-map-animation/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "video": "src/content/vid/projects/busvip-media/videos_3/busvip_2_advertisement.webm",
                             "text": "Anunț video pentru o companie de transport, care prezintă cele mai utilizate servicii de transport între locații, realizat folosind efectele BCC, Sapphire, RSMB și MBL.",
                             "tags_title": "Software utilizat",
@@ -2060,6 +2073,8 @@
                         "data": {
                             "title": "Reclamă video cu animație auto",
                             "slider": "highlights/media-video-editing-car-animation/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "video": "src/content/vid/projects/busvip-media/videos_2/busvip_3_advertisement.webm",
                             "text": "Animație simplă pentru vehicule, destinată companiei de transport Busvip, cu scopul de a atrage clienții, realizată folosind software-ul BCC, Sapphire, RSMB și MBL.",
                             "tags_title": "Software utilizat",
@@ -3588,6 +3603,7 @@
                 "urls": [
                     {
                         "url": " https://forms.gle/vTHeLVkc1TwXCxBJA",
+                        "svg": "socials-google-forms",
                         "text": "Formular Google"
                     },
                     {
@@ -3734,6 +3750,7 @@
                     },
                     {
                         "url": " https://forms.gle/vTHeLVkc1TwXCxBJA",
+                        "svg": "socials-google-forms",
                         "text": "Formular Google"
                     },
                     {
@@ -3927,6 +3944,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site-ul portofoliu este găzduit pe GitHub Pages, și a fost construit folosind PHP, SCSS, JavaScript și HTML, cu ajutorul Prepros, VS Code și PhpStorm. Pagina și proiectele sunt generate automat din date, designul este complet adaptabil, cu opțiuni de temă (întunecată și luminoasă), iar culorile și fonturile pot fi personalizate cu ușurință prin intermediul SCSS. Site-ul este optimizat pentru SEO, iar toate detaliile sunt disponibile în fișierul README de pe GitHub."
                     }
@@ -4065,6 +4083,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "4 fotografii și 1 video, realizate în martie 2020 pentru DS Auto Center: o serie de bannere pentru rețelele sociale, care promovează compania și serviciile sale, precum și un video de prezentare a companiei, editat, care introduce afacerea către clienții noi."
                     }
@@ -4494,6 +4513,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site web de prezentare, creat cu WordPress, Elementor, Slider Revolution și Contact Form 7. În 2025, am adăugat un formular de solicitare personalizat: utilizatorii selectează elemente dintr-o galerie de imagini și le aranjează pe o suprafață, folosind funcții de tragere, redimensionare și rotire, similar cu un editor de design simplu. Layout-ul final este capturat cu ajutorul html2canvas și trimis ca imagine împreună cu formularul de e-mail."
                     }
@@ -4792,6 +4812,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu ajutorul PrestaShop 1.7, cu produse importate și actualizate din feed-ul CSV al altui magazin. Am creat scripturi personalizate în PHP, care rulează ca job-uri cron, pentru a crea categorii, mărci și produse, a încărca imagini, a actualiza stocurile și prețurile, adăugând un procent, și a dezactiva produsele care nu sunt prezente în feed. La ultima actualizare, magazinul a gestionat peste 4000 de produse. Plățile se efectuează prin MobilPay, iar formularul de contact utilizează Contact Form 7, preluat dintr-o pagină WordPress integrată."
                     }
@@ -5304,6 +5325,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Mentenanța unui site WordPress: depanare, modificări de cod, actualizări de plugin-uri și modificări CSS pentru temă. Am redesenat câteva pagini folosind Elementor și am optimizat imaginile de pe pagina principală, mărirându-le la 2500px cu ajutorul Topaz Gigapixel AI și înlocuindu-le cu versiuni comprimate. Am adăugat o bară de căutare AJAX în meniu, folosind modulele Advanced Search și Mega Menu, modificându-le pentru a ascunde tipul elementului și tradus parțial în română. De asemenea, am creat șabloane pentru newsletter-uri HTML și CSS, folosind imaginile, textele și link-urile furnizate."
                     }
@@ -5312,8 +5334,10 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "grid_wide": true,
                             "title": "Căutare AJAX în timp real",
                             "image": "highlights/maintenance-website/search/web-search.webp",
+                            "case_layout": "wide",
                             "text": "A fost adăugat un câmp de căutare în meniul site-ului, împreună cu modulele \"Căutare avansată\" și \"Mega Menu\". Rezultatele sunt afișate în timp real, prin intermediul tehnologiei AJAX, pe măsură ce utilizatorul tastează.<br>Am modificat fișierele modulelor \"Advanced Search\" astfel încât rezultatele să nu mai afișeze tipul elementului găsit, și am tradus o parte din interfață în limba română.",
                             "tags": [
                                 "WordPress",
@@ -5328,6 +5352,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "grid_wide": true,
                             "title": "Șabloane pentru newsletter-uri",
                             "text": "Șabloane de newsletter-uri HTML și CSS, create pe baza imaginilor, link-urilor și a unui document DOCX care conține textul pentru fiecare campanie.<br>Imaginile au fost încărcate pe serverul site-ului folosind FileZilla și cPanel, astfel încât să pot fi accesate în orice client de email.",
                             "tags": [
@@ -5694,6 +5719,12 @@
                 "data": {
                     "overview": {
                         "text": "Întreținerea site-ului WordPress al companiei în timpul activității mele la Netex Romania, al doilea meu loc de muncă, începând cu decembrie 2021. Am rezolvat erori în partea de backend și fișierele PHP ale temei, am făcut modificări de cod, am actualizat plugin-urile și am rezolvat diverse probleme. Pe lângă acest site, am întreținut și alte site-uri, iar cel mai important proiect în care am lucrat a fost refacerea site-urilor Reifen Direkt."
+                    },
+                    "screens": false,
+                    "gallery": {
+                        "single_title": "Banner pentru aplicări la job",
+                        "single_label": "Banner de recrutare",
+                        "single_text": "Banner realizat pentru Netex Romania, pentru ca universitățile să îl distribuie studenților și să îi invite să aplice pentru un loc de muncă în companie. Deschide-l pentru a-l vedea la dimensiune completă."
                     }
                 },
                 "children": []
@@ -5949,6 +5980,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site web de prezentare al companiei, creat cu WordPress, Elementor și Contact Form 7. Am realizat o parte din pagini și am colaborat cu un coleg pentru optimizarea SEO. La Pia Soft Product, unde am lucrat timp de 3 ani și 1 lună, începând cu octombrie 2019, am creat peste 30 de site-uri în WordPress și PrestaShop, precum și peste 2000 de elemente media (fotografii și videoclipuri) pentru campanii promoționale."
                     }
@@ -6111,6 +6143,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "19 fotografii și 1 video create pentru Pia Soft Product între 2019 și 2022: logo-ul redesenat în mai multe versiuni, imagini promoționale editate în Photopea, atât cele mai recente, cât și cele mai vechi, și un video publicitar care prezintă serviciile companiei."
                     }
@@ -6432,6 +6465,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site-ul a fost creat folosind WordPress, Elementor și PHP Everywhere, pentru organizarea de concursuri și promoții. Am dezvoltat peste 20 de formulare personalizate în PHP, fiecare fiind creată pe baza imaginilor PSD ale campaniei, unele având propriile funcții. O formulare tipică validează fiecare câmp, acceptă codul fiecărui factur, verifică datele campaniei, comprimă și stochează imaginea facturii încărcate, salvează datele într-o tabelă SQL proprie și permite administratorilor să exporteze datele ca fișiere CSV. Unele pagini utilizează, de asemenea, animații JavaScript și CSS."
                     }
@@ -6442,6 +6476,8 @@
                         "data": {
                             "title": "Formular de înregistrare pentru campanie",
                             "slider": "highlights/promotional-campaign-registration-form/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "text": "Pagina cu formular pentru utilizare, creată cu PHP, HTML, CSS, JavaScript și SQL. Codul PHP funcționează astfel: primește datele din formular și, la apăsarea butonului de trimitere, creează o bază de date dacă aceasta nu există, verifică datele, toate casetele de selectare trebuie să fie bifate, câmpurile de introducere nu trebuie să fie goale, trebuie bifată o singură casetă de radio, codul din factură cu numărul de telefon trebuie să fie unic și utilizat o singură dată în baza de date (în acest exemplu), datele trebuie să se încadreze în intervalul de date specificat (data de început - data de sfârșit) și încărcarea fișierului trebuie să fie o imagine în format JPG, PNG sau GIF, cu o dimensiune maximă de 40 MB. Dacă condițiile sunt îndeplinite, fișierul imagine va fi comprimat și salvat într-un folder cu numele tabelului SQL din wp-content, datele vor fi salvate într-un tabel SQL din baza de date, împreună cu o adresă URL pentru imagine, iar în final, pagina se va reîncărca și, în loc de conținutul formularului, va afișa un banner specific pentru statusul de succes.<br>Dacă condițiile nu sunt îndeplinite, va fi afișat un mesaj de eroare specific sub fiecare câmp, iar dacă codul facturii a fost utilizat anterior în baza de date, va apărea un mesaj pop-up cu un mesaj de eroare specific sau un banner. Dacă campania a început, butonul de trimitere din formular nu va apărea sau va apărea un banner în locul formularului, dacă campania s-a încheiat, va apărea un banner în locul formularului. Un buton pentru descărcarea datelor CSV din baza de date va apărea dacă sunteți administrator sau editor WordPress, sau dacă aveți acreditările din codul inserat în URL. Formularul este implementat cu widget-ul PHP Everywhere și cu constructorul de pagini Elementor.",
                             "tags": [
                                 "PHP",
@@ -6705,6 +6741,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Pagini HTML statice, create pentru refacerea site-ului Reifen Direkt, reconstruite pe baza design-urilor din Zeplin, folosind un server Node.js local, cu HTML, SCSS, Bootstrap 5, JavaScript și jQuery. Unele pagini necesitau funcționalități interactive, pe care le-am implementat cu ajutorul jQuery, și am colaborat cu echipa de backend pentru a stabili modificările necesare ale template-ului în anumite cazuri."
                     }
@@ -6866,6 +6903,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site-ul a fost creat folosind WordPress, Elementor și WooCommerce, pentru proiecte școlare, concursuri, cursuri și un magazin online. Am scris cod PHP personalizat, integrat cu WooCommerce Points and Rewards și WooCommerce Memberships, astfel încât utilizatorii să poată încărca articole, fie folosind credite de încărcare achiziționate, fie prin abonament. Fișierele acceptate sunt publicate pe site și stocate într-o bază de date SQL, iar plățile sunt efectuate prin card, folosind platforma EuPlatesc."
                     }
@@ -6876,6 +6914,8 @@
                         "data": {
                             "title": "Sistem de încărcare a articolelor plătite",
                             "slider": "highlights/paid-article-upload-system/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "text": "Acest proiect include cod PHP personalizat, integrat cu 2 module, care permite încărcarea de fișiere în funcție de numărul de încărcări sau în funcție de abonament. Numărul de încărcări și abonamente pot fi achiziționate prin plată cu cardul. Fișierele acceptate de administrator vor fi afișate pe site și stocate într-o bază de date SQL.<br>Când sunt autentificați, administratorii pot vedea fișierele încă așteptate pentru revizuire direct pe paginile de listare, unde pot verifica, publica sau șterge fiecare fișier fără a accesa panoul de administrare WordPress.",
                             "tags": [
                                 "PHP",
@@ -7058,6 +7098,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu PrestaShop 1.6, specializat în pulberi, lichide și accesorii pentru unghii, furnizate de Revel Nail și vândute de Avadores sub numele Revel Nail Romania. Am modificat un modul de tip shortcut prin intermediul TPL pentru a afișa un buton de autentificare Facebook, și am modificat modul MobilPay cu TPL și PHP pentru a dezactiva plata cu cardul pentru anumite produse. De asemenea, am gestionat optimizarea SEO a magazinului."
                     }
@@ -7214,6 +7255,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "134 fotografii și 5 videoclipuri create pentru Revel Nail: bannere publicitare, promoții de produse și campanii sezoniere, cum ar fi Black Friday și vânzările de iarnă, editate în Photopea și Photoshop, și mărite în rezoluție cu ajutorul Topaz Gigapixel AI, plus reclame video pentru rețelele sociale."
                     }
@@ -7224,6 +7266,8 @@
                         "data": {
                             "title": "Editare foto pentru bannere",
                             "slider": "highlights/media-photo-editing-banner/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "text": "Editare profesională a fotografiilor pentru bannere publicitare, promovarea produselor și campanii sezoniere, cum ar fi Black Friday și vânzările de iarnă. Utilizarea Photopea și Photoshop pentru editare avansată, Topaz Gigapixel AI pentru upscale de înaltă calitate și resurse gratuite de la Freepik și Unsplash pentru elemente creative. În timp ce unele bannere sunt create de la zero, fără șabloane PSD, altele utilizează șabloane gratuite pentru eficiență, asigurând materiale promoționale vizual atrăgătoare și eficiente.",
                             "tags_title": "Software utilizat",
                             "tags": [
@@ -7946,10 +7990,12 @@
                     },
                     {
                         "url": "https://forms.gle/XzfTBkvepUoUte2b9",
+                        "svg": "socials-google-forms",
                         "text": "Formular Google"
                     },
                     {
                         "url": "https://discord.gg/b9YQecx",
+                        "svg": "socials-discord",
                         "text": "Discord"
                     },
                     {
@@ -7959,6 +8005,7 @@
                     },
                     {
                         "url": "https://steamcommunity.com/groups/strikerproduction",
+                        "svg": "socials-steam",
                         "text": "Steam"
                     }
                 ]
@@ -7981,6 +8028,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "137 fotografii și peste 63 de videoclipuri, realizate de Striker Production, unde mă ocup de editarea videoclipurilor pentru jocuri și de înregistrarea evenimentelor din viața reală, organizarea de concursuri de editare video cu sponsori și colaborarea cu clienți. Colecția include randări 3D realizate cu Blender, cu modele, texturi și iluminare personalizate, precum și editări video pentru titluri precum CS:GO, GTA V, PUBG, Rust și War Thunder, cu cele mai bune momente prezentate într-un videoclip promoțional."
                     },
@@ -7990,6 +8038,8 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "grid_wide": true,
+                            "collapse": "paragraph",
                             "title": "Showreel realizat între 2016 și 2022",
                             "id": "showreel",
                             "video": "src/content/vid/projects/strikerproduction-media/showreel/striker_production_showreel_2016_2022.webm",
@@ -8033,6 +8083,8 @@
                         "data": {
                             "title": "Editare video pentru jocuri video",
                             "slider": "highlights/media-video-editing-games/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "text": "Peste 63 de editări video cinematice realizate pentru Striker Production în jocurile CS:GO, GTA 5, PUBG, Rust și War Thunder: înregistrarea cinematografiilor din joc, urmate de editarea acestora în ritmul muzicii, cu efecte și tranziții. Fiecare editare a fost mărită de la Full HD la 4K folosind Topaz Video Enhance AI, iar cele mai bune momente sunt colectate în Showreel 2016 - 2022.",
                             "tags_title": "Software utilizat",
                             "tags": [
@@ -8208,6 +8260,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "4 fotografii și 41 de videoclipuri, create la cererea clienților din întreaga lume, care au solicitat conținut în stilul Striker Production: intro-uri, animații de logo, intro-uri și montaje pentru clanuri, cu elemente cinematografice, efecte VFX și efecte 3D. Acest material prezentativ include cele mai bune momente din editările realizate între 2017 și 2021, alături de fotografiile rezultate din comenzi."
                     },
@@ -8367,6 +8420,13 @@
             {
                 "component": "project_page",
                 "data": {
+                    "gallery": false,
+                    "hero": {
+                        "targets": {
+                            "gallery": "case-studies"
+                        }
+                    },
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Organizat în 2016, primul concurs de editare video organizat de Striker Production a avut scopul de a identifica și recompensa talentul excelent în editare. Participările au fost evaluate pe baza creativității, a calității execuției (povestire, tăieturi, intro/outro și cinematografie), a efectelor vizuale și sonore, precum și a fluxului general, în special a sincronizării audio. După expirarea termenului limită pentru depunerea, rezultatele finale au fost publicate și premiile au fost acordate câștigătorilor."
                     },
@@ -8380,6 +8440,19 @@
                             "id": "showreel",
                             "video": "src/content/vid/projects/strikerproduction-editing-contest-video-media/showreel/strikerproduction_video_editing_contests_showreel.webm",
                             "text": "Material promoțional al concursului de editare video, primul concurs organizat de Striker Production în 2016, cu scopul de a descoperi și recompensa talentul în editare. Include momente memorabile extrase din toate materialele depuse, evaluate pe baza creativității, a narativului, a tăierilor, a intro-urilor și a outro-urilor, a aspectului cinematografic, a efectelor vizuale și sonore, precum și a fluxului general, în special a sincronizării cu muzica."
+                        }
+                    },
+                    {
+                        "component": "block_highlight",
+                        "data": {
+                            "title": "Fundal pentru videoclipurile concursului",
+                            "image": "media/media-competition-video-bg/media-competition-video-bg.webp",
+                            "text": "Fundal creat pentru videoclipurile concursului: două personaje decupate pe o bandă cyan, în culorile Striker Production, cu centrul lăsat liber pentru titluri și cadrul video.",
+                            "tags_title": "Programe folosite",
+                            "tags": [
+                                "Photo Editing",
+                                "Photopea"
+                            ]
                         }
                     },
                     {
@@ -8577,6 +8650,12 @@
             {
                 "component": "project_page",
                 "data": {
+                    "gallery": {
+                        "exclude": [
+                            "media-competition-rust-bg"
+                        ]
+                    },
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "„Rust Editing Contest” este o serie de competiții de editare video, destinate editorilor experimentați și editorilor noi, cu potențial, care au început în 2018 și au avut 8 ediții. Fiecare ediție includea un set de clipuri pre-editate din „Rust” și un set de sunete din „Rust”, iar unele au inclus și demonstrații pentru editori care doreau să înregistreze propriile lor cinematografii. Pe lângă premii, concursul a oferit o vizibilitate semnificativă câștigătorilor."
                     },
@@ -8595,6 +8674,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "image": "media/media-competition-rust-bg/media-competition-rust-bg.webp",
                             "label": "Regulamentul concursului",
                             "title": "Juriul și premiile",
                             "text": "Lucrările au fost evaluate pe baza creativității, a calității execuției (tăierea clipurilor, povestea, începutul, sfârșitul, cinematografia și altele), a efectelor vizuale și sonore, precum și a coerenței (sincronizarea cu muzica și alte elemente audio). După data limită, rezultatele au fost publicate și câștigătorii au primit premiile.<br><br>Organizatorul nu a primit niciun beneficiu financiar: competițiile au fost finanțate prin crowdfunding, iar sponsorii puteau crește valoarea premiilor prin intermediul serverului Discord. Comunitatea putea, de asemenea, să contribuie la înregistrările demonstrative, unde simularea acțiunilor din joc a necesitat implicarea mai multor jucători."
@@ -8720,6 +8800,12 @@
             {
                 "component": "project_page",
                 "data": {
+                    "gallery": {
+                        "exclude": [
+                            "media-competition-pubg-bg"
+                        ]
+                    },
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Prima competiție de editare video \"Striker Production\" cu clipuri video pre-renderizate din PUBG. Editorii au primit clipurile și un intro pentru competiție, apoi au realizat propriile editări, fiind evaluate pe baza creativității, calității execuției, efectelor vizuale și sonore, precum și a fluxului narativ. După termenul limită, rezultatele au fost publicate și câștigătorii au primit premiile."
                     },
@@ -8738,6 +8824,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "image": "media/media-competition-pubg-bg/media-competition-pubg-bg.webp",
                             "label": "Regulamentul concursului",
                             "title": "Evaluarea și înscrierile",
                             "text": "Participările au fost evaluate pe baza creativității, a calității execuției (tăierea clipurilor, poveste, început, sfârșit, cinematografie și altele), a efectelor vizuale și sonore, precum și a fluxului (sincronizarea cu muzica și alte elemente audio). Prin depunerea unei participații care include introducerea concursului, participanții își asumau dreptul de a utiliza conținutul. Fiecare video trebuia să includă cel puțin 10 secunde din clipurile oferite, fără introducerea.<br><br>Numărul de participări era nelimitat și se făcea exclusiv prin intermediul formularului de înscriere, utilizând un cont PayPal sau Steam pentru a primi premiul. Introducerea putea fi modificată, atâta timp cât rămânea clară și textul era lizibil, iar utilizarea de materiale 3D era permisă, cu condiția ca acestea să fie relevante pentru joc."
@@ -8863,6 +8950,12 @@
             {
                 "component": "project_page",
                 "data": {
+                    "gallery": {
+                        "exclude": [
+                            "media-competition-csgo-bg"
+                        ]
+                    },
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Un concurs de editare video, cu clipuri și demonstrații pre-renderizate din CS:GO, unde editorii au creat propriile editări folosind intro-ul concursului. Competiția a fost evaluată pe baza creativității, calității execuției, efectelor vizuale și sonore, precum și a fluxului, iar după expirarea termenului, rezultatele au fost publicate și câștigătorii au primit premiile."
                     },
@@ -8881,6 +8974,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "image": "media/media-competition-csgo-bg/media-competition-csgo-bg.webp",
                             "label": "Regulamentul concursului",
                             "title": "Evaluarea și înscrierile",
                             "text": "Participările au fost evaluate pe baza creativității, a calității execuției (tăierea clipurilor, poveste, început, sfârșit, cinematografie și altele), a efectelor vizuale și sonore, precum și a fluxului (sincronizarea cu muzica și alte elemente audio). Prin depunerea unei participații care include introducerea concursului, participanții își asumau dreptul de a utiliza conținutul. Fiecare video trebuia să includă cel puțin 10 secunde din clipurile oferite, fără introducerea.<br><br>Numărul de participări era nelimitat și se făcea exclusiv prin intermediul formularului de înscriere, utilizând un cont PayPal sau Steam pentru a primi premiul. Introducerea putea fi modificată, atâta timp cât rămânea clară și textul era lizibil, iar utilizarea de materiale 3D era permisă, cu condiția ca acestea să fie relevante pentru joc."
@@ -9006,6 +9100,12 @@
             {
                 "component": "project_page",
                 "data": {
+                    "gallery": {
+                        "exclude": [
+                            "media-competition-codmw3-bg"
+                        ]
+                    },
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Un concurs de editare video pentru jocul COD:MW3, destinat persoanelor cu potențial și creativitate în domeniul editării video. Editorii au primit pachete cu clipuri pre-editate și demonstrații, pentru a înregistra propriul material, iar după termenul limită, rezultatele au fost publicate și câștigătorii au primit premiile."
                     },
@@ -9024,6 +9124,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "image": "media/media-competition-codmw3-bg/media-competition-codmw3-bg.webp",
                             "label": "Regulamentul concursului",
                             "title": "Evaluarea și înscrierile",
                             "text": "Participanții au fost evaluați pe baza creativității, a calității execuției (tăierea clipurilor, povestea, începutul, sfârșitul, cinematografia și altele), a efectelor vizuale și sonore, precum și a fluxului (sincronizarea cu muzica și alte elemente audio). Prin depunerea unei înregistrări care include introducerea concursului, participanții își asumau dreptul de a utiliza conținutul. Fiecare video trebuia să conțină cel puțin 10 secunde fără introducere, realizate cu clipurile furnizate sau cu clipuri înregistrate din demo-urile oferite. Nu era obligatoriu să se utilizeze fiecare pachet sau clip, dar înregistrările care nu conțineau clipurile sau demo-urile oferite de concurs nu au fost acceptate.<br><br>Participarea era nelimitată și se realiza exclusiv prin intermediul formularului de înscriere, cu un cont PayPal pentru a primi premiul. Introducerea putea fi modificată, atâta timp cât rămânea clară și textul era lizibil, iar materialul video 3D era permis, cu condiția să fie relevant pentru joc sau să includă demonstrațiile oferite."
@@ -9129,10 +9230,12 @@
                     },
                     {
                         "url": "https://forms.gle/XzfTBkvepUoUte2b9",
+                        "svg": "socials-google-forms",
                         "text": "Formular Google"
                     },
                     {
                         "url": "https://discord.gg/b9YQecx",
+                        "svg": "socials-discord",
                         "text": "Discord"
                     },
                     {
@@ -9142,6 +9245,7 @@
                     },
                     {
                         "url": "https://steamcommunity.com/groups/strikerproduction",
+                        "svg": "socials-steam",
                         "text": "Steam"
                     }
                 ]
@@ -9980,6 +10084,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "1 fotografie și 2 videoclipuri realizate în iunie și iulie 2021 pentru Transport Osian: un banner promoțional și două reclame video animate cu mașini, create pentru rețelele sociale, care prezintă serviciile de transport într-un format scurt și dinamic."
                     }
@@ -9990,6 +10095,8 @@
                         "data": {
                             "title": "Reclamă video cu animație auto",
                             "slider": "highlights/media-video-editing-car-animation/",
+                            "case_media": "slider",
+                            "show_numbers": false,
                             "text": "Animație de tip desen minimalist (1920x1080, 30 cadre pe secundă) care prezintă un vehicul transportat pe o platformă, creată pentru a explica, în câteva secunde, serviciile de transport oferite de companie. Animația a fost realizată folosind Sony Vegas Pro 16, cu grafică creată în Photopea, plus efecte BCC, Sapphire, RSMB și MBL.",
                             "tags_title": "Software utilizat",
                             "tags": [
@@ -11574,6 +11681,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu WordPress, WooCommerce și Elementor Pro, bazat pe un design din Figma, unde părinții pot achiziționa abonamente pentru tabere pentru copii, cum ar fi tabere de vară și tabere de engleză. Utilizatorii creează un cont și adaugă copiii lor, apoi selectează un copil pentru fiecare produs de la taberă, care a fost construit cu PHP și jQuery personalizate și cu pluginul Ultimate Add-Ons for Products. Voucher-ele sunt aplicate automat doar în funcție de numărul de săptămâni și de numărul de copii din cont. Mai târziu, am adăugat o pagină administrativă privată pentru a atribui copiii înregistrați grupurilor, cu filtre avansate, și un script care exportă orice tabel în format CSV, inclusiv câmpurile personalizate ascunse în toggle-uri."
                     }
@@ -12494,6 +12602,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu WordPress, WooCommerce, Elementor Pro, ACF și Yoast SEO, pentru achiziționarea și vânzarea de monede și bare metalice. Prețurile produselor se actualizează la fiecare 2 minute, folosind o API pentru prețurile metalelor, printr-un eveniment cron personalizat și câmpuri ACF specifice pentru fiecare produs (tipul metalului, moneda, unitatea de măsură a greutății, greutatea și marja de profit), cu validare, astfel încât prețul să nu fie nici 0, nici invalid. Bara de navigare afișează prețurile metalelor în timp real și un grafic al prețurilor într-o fereastră pop-up. Utilizatorii pot vinde produsele, cu posibilitatea de achiziție instantanee, reduceri de preț în funcție de cantitate, și posibilitatea de a efectua depozite la finalizarea comenzii, unde prețurile rămân blocate pentru 5 minute. Site-ul a fost, de asemenea, optimizat pentru performanță și SEO."
                     }
@@ -12517,6 +12626,7 @@
                     {
                         "component": "block_highlight",
                         "data": {
+                            "grid_wide": true,
                             "title": "Actualizări în timp real ale prețurilor",
                             "image": "highlights/banners/banner_bullionhouse_api.webp",
                             "text": "Prețurile pentru aur, argint și platina sunt actualizate automat la fiecare 2 minute, asigurând valori precise și actualizate, bazate pe o API de prețuri a metalelor de încredere. Această funcționalitate a fost dezvoltată personal, folosind cod avansat și câmpuri ACF adaptate pentru fiecare produs WooCommerce. Câmpurile cheie includ tipul metalului, moneda, unitatea de măsură a greutății (oz/gram), greutatea și marja de profit – permițând calcule precise pentru stabilirea prețurilor dinamice.",
@@ -13034,6 +13144,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu WordPress, WooCommerce, Elementor Pro, ACF și Yoast SEO, unde unii utilizatori sunt revânzători, cu propriile coduri de reducere. Un tip de post personalizat pentru revânzători este legat de conturile utilizatorilor și listează codurile de reducere atribuite în secțiunea \"My Account\", cu link-uri partajabile în formatul [URL produs]/?r={ID-ul revânzătorului}&c={Coupon}. Când un link are parametri valizi, pagina produsului afișează detaliile vânzătorului și codul de reducere este aplicat. Deoarece WooCommerce nu modifică prețurile produselor pentru codurile de reducere, codul personalizat afișează prețul redus pe pagina produsului, în coșul minim și în totalul coșului."
                     }
@@ -14262,6 +14373,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Mentenanța unui magazin WordPress cu WooCommerce și Elementor Pro, cu mici ajustări și două coduri scurte personalizate. Primul este un coș de cumpărături minim, unde utilizatorii pot crește sau reduce cantitatea produselor folosind JavaScript și AJAX. Al doilea este o bară de livrare gratuită, responsivă, care indică suma rămasă până la prag, actualizată în timp real printr-o API personalizată care returnează totalul coșului și moneda."
                     }
@@ -14812,6 +14924,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "explorer",
                     "overview": {
                         "text": "Site-ul de rezervare a croazierelor, creat cu WordPress, WooCommerce și Elementor Pro, este o replică 100% a unui site existent. Tururile sunt produse cu variații în funcție de capacitate, durata și tipul de ambarcațiune, plus câmpuri personalizate din Product Add-Ons Ultimate pentru clienți, locația de plecare, opririle la restaurante și ora de plecare. JavaScript-ul personalizat menține sincronizarea elementelor vizuale cu variațiile, actualizează depozitul atunci când se modifică varianta, limitează numărul de clienți în funcție de capacitatea ambarcațiunii, stilizează câmpurile de introducere a numerelor, modifică textul butonului după selectarea unei date și filtrează ambarcațiunile în funcție de numărul de pasageri."
                     }
@@ -16390,6 +16503,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Platformă personalizată, creată cu WordPress, Elementor Pro, Secure Custom Fields și Dynamic Content for Elementor, unde utilizatorii pot crea oferte pentru produse sau servicii, în special pentru experiențe de călătorie, sau pot primi oferte de la alți utilizatori. Înregistrarea se face prin intermediul unui formular de înregistrare sau a logării cu Google, iar noile conturi confirmă adresa de e-mail prin intermediul unui cod trimis în 15 minute, prin e-mail HTML personalizat. Fiecare ofertă necesită acceptarea termenilor de către ambele părți, fie ca schimb de servicii, fie ca plată, cu WooCommerce pregătit pentru plăți online. Fiecare ofertă are o zonă de mesagerie proprie, cu un jurnal de activitate, \"My Account\" gestionează ofertele, termenii și mesajele, iar utilizatorii pot evalua reciproc după finalizarea unei oferte."
                     }
@@ -16996,6 +17110,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Magazin online creat cu WordPress, WooCommerce și Elementor Pro, unde am recreat layout-ul temei WoodMart în tema Hello, păstrând aspectul original. Elementele complexe au fost recreate cu ajutorul Unlimited Elements, Dynamic Content for Elementor și Code Snippets, iar bara de progres pentru livrare gratuită folosește cod PHP și JavaScript personalizate. Când un produs este adăugat în coș, apare o fereastră Elementor cu o interogare personalizată, care afișează produsele complementare, doar dacă există."
                     }
@@ -17269,6 +17384,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Plugin-ul WordPress, dezvoltat în PHP, JavaScript, HTML și CSS, transformă un site web într-o piață independentă pentru mai mulți vânzători, fără a utiliza WooCommerce. Utilizatorii achiziționează abonamente cu o durată limitată, cu un număr de magazine și până la 6 produse, și devin vânzători, având o interfață de utilizator pentru gestionarea vânzărilor și a veniturilor. Tranzacțiile se efectuează direct între persoane, fără utilizarea cardurilor, cu un sistem automat de marcare a produselor ca fiind vândute și notificări prin e-mail pentru cumpărători și vânzători. Are propriile pagini de coș de cumpărături, checkout și cont, plus o funcție de import automatizat a datelor de demonstrație cu un singur clic."
                     }
@@ -17525,6 +17641,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site web de prezentare, creat cu WordPress, Elementor Pro și Yoast SEO, pe baza unui design din Figma, cu texte și imagini generate de inteligență artificială, provenite atât de la client, cât și din surse gratuite. Include o platformă de imobiliare pentru agenți și intermediari, unde Dynamic.ooo gestionează logica condițională, previzualizarea formularelor în timp real și procesarea în mai mulți pași. Fragmentele personalizate de PHP gestionează procesarea datelor, conexiunile profilurilor de utilizator și notificările prin e-mail, iar JavaScript-ul personalizat se ocupă de validarea intrărilor, rezumarea recenziilor și comportamentul interfeței."
                     }
@@ -17676,6 +17793,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site web de prezentare, creat cu WordPress, Elementor Pro și Yoast SEO, transformând un design Figma în widget-uri Elementor. Textul a fost redactat cu ajutorul unor instrumente AI, iar imaginile provin de la client și din surse gratuite, adaptate fiecărui segment."
                     }
@@ -18554,6 +18672,7 @@
             {
                 "component": "project_page",
                 "data": {
+                    "case_study_display": "grid",
                     "overview": {
                         "text": "Site-ul de prezentare a fost creat folosind WordPress, Elementor Pro și Yoast SEO. Aproximativ jumătate din design provine din șabloane create de mine în Figma, care au fost adaptate în widget-uri Elementor. Textul a fost redactat cu ajutorul unor instrumente AI, imaginile au fost furnizate de client, iar site-ul a fost optimizat pentru SEO."
                     }
@@ -19224,7 +19343,7 @@
         },
         "data": {
             "seo": {
-                "title": "Portofoliu Denis Marginas & CMS",
+                "title": "Site de prezentare Denis Marginas cu CMS pe GitHub Pages",
                 "description": "Portofoliul meu actual de pe denismarginas.github.io, construit cu propriul CMS PHP bazat pe fișiere și generator de site static: conținut JSON, componente reutilizabile, randare HTML în masă și o versiune în română tradusă în browser.",
                 "slug": "denismarginas-portfolio-cms",
                 "index": false
@@ -19293,7 +19412,7 @@
                         "text": "GitHub Actions"
                     },
                     {
-                        "text": "Composer"
+                        "text": "Compozitor"
                     },
                     {
                         "text": "scssphp"
@@ -19327,7 +19446,7 @@
                     },
                     {
                         "url": "github.com/denismarginas/denismarginas.github.io",
-                        "text": "GitHub Repository",
+                        "text": "Depozit GitHub",
                         "svg": "socials_github"
                     }
                 ],

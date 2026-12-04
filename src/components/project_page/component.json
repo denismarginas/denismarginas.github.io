@@ -2,7 +2,7 @@
   "name": "project_page",
   "title": "Project Page",
   "summary": "Whole project page built from the post data.",
-  "description": "Whole project page (replaces section_layout_aside + project_feature_hero): project_hero, project_taxonomy_marquee, section_nav (links to the sections that rendered + scroll progress), then the sections built from the post data - overview, screens (website screenshots), brand (web media), gallery (photos), videos - and its children (case studies = block_highlight, project_related, any component). Sets the post colors and the page palette (--project-*) for light and dark mode.",
+  "description": "Whole project page (replaces section_layout_aside + project_feature_hero): project_hero, project_taxonomy_marquee, section_nav (links to the sections that rendered + scroll progress), then the sections built from the post data - overview, screens (website screenshots), brand (web media), gallery (photos), videos - and its children (case studies = block_highlight, project_related, any component). \"case_study_display\": \"sections\" (default, one section per case study), \"explorer\" (all case studies in one case_study_explorer section), \"grid\" (all case studies as cards in one case_study_grid section) or \"auto\" (explorer from \"case_study_explorer_min\" case studies, default 4); \"case_study_explorer\" / \"case_study_grid\" pass options to those components. Sets the post colors and the page palette (--project-*) for light and dark mode. Any element inside the page with the class project-panel-surface gets the same background as the panel sections (used by case_study_grid cards).",
   "post_types": [
     "project"
   ],
@@ -30,6 +30,8 @@
     "project_gallery",
     "project_videos",
     "block_highlight",
+    "case_study_explorer",
+    "case_study_grid",
     "project_related",
     "section",
     "utility_project_media",

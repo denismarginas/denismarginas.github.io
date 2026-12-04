@@ -1792,6 +1792,24 @@
         }
     },
     {
+        "_id": "need-for-speed-most-wanted-2012",
+        "settings": {
+            "render": true,
+            "display": false
+        },
+        "data": {
+            "name": "Need for Speed: Most Wanted (2012)",
+            "rank": 3,
+            "playtime_hours": 10,
+            "release_year": 2012,
+            "tags": [
+                "Racing",
+                "Singleplayer"
+            ],
+            "banner": "data:image/webp;base64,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"
+        }
+    },
+    {
         "_id": "serius-sam-hd-the-first-encounter",
         "settings": {
             "render": true,

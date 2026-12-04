@@ -14,6 +14,8 @@
             return;
         }
 
+        if (nav.getAttribute('data-anchor-index-spy') === 'false') return;
+
         var list = nav.querySelector('.anchor-index-list');
         var current = null;
 

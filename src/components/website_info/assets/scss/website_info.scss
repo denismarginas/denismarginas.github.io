@@ -103,7 +103,7 @@
   flex-direction: column;
   gap: var(--dm-spacing-sm);
   width: max-content;
-  max-width: min(340px, calc(100vw - 2 * var(--dm-spacing-md)));
+  max-width: min(260px, calc(100vw - 2 * var(--dm-spacing-md)));
   min-height: 1.4em;
   padding: var(--dm-spacing-sm);
   border: 1px solid color-mix(in srgb, var(--dm-color-primary) 30%, transparent);

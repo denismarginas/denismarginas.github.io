@@ -88,10 +88,14 @@ class project_page
         if (!is_array($children)) return [[], []];
 
         $caseLayout = ($data['case_study_layout'] ?? true) !== false;
+        $collect = $caseLayout ? self::case_collection($data, $children) : '';
         $html = [];
         $nav = [];
         $cases = 0;
         $related = 0;
+        $caseItems = [];
+        $caseSlot = null;
+        $caseNavSlot = null;
 
         foreach ($children as $child) {
             if (!is_array($child)) continue;
@@ -100,6 +104,17 @@ class project_page
             $params = array_merge(is_array($child['data'] ?? null) ? $child['data'] : [], $shared, [
                 'children' => $child['children'] ?? $child['data']['children'] ?? [],
             ]);
+
+            if ($collect !== '' && $name === 'block_highlight' && ($params['layout'] ?? 'case_study') === 'case_study') {
+                if ($caseSlot === null) {
+                    $caseSlot = count($html);
+                    $caseNavSlot = count($nav);
+                    $html[] = '';
+                    $nav[] = null;
+                }
+                $caseItems[] = $params;
+                continue;
+            }
 
             if ($name === 'block_highlight' && ($params['layout'] ?? ($caseLayout ? 'case_study' : '')) === 'case_study') {
                 $out = self::case_study($params, $cases);
@@ -120,7 +135,33 @@ class project_page
             $html[] = $out;
         }
 
-        return [$html, array_values(array_filter($nav))];
+        if ($caseSlot !== null) {
+            $settings = is_array($data[$collect] ?? null) ? $data[$collect] : [];
+            $out = trim(self::section($collect, array_merge($settings, $shared, ['items' => $caseItems])));
+            if ($out !== '') {
+                $html[$caseSlot] = $out;
+                $nav[$caseNavSlot] = self::nav_item($out, 'nav_case_studies', 'Case studies');
+            }
+        }
+
+        return [array_values(array_filter($html, fn ($chunk) => $chunk !== '')), array_values(array_filter($nav))];
+    }
+
+    private static function case_collection(array $data, array $children): string
+    {
+        $display = strtolower(trim((string) ($data['case_study_display'] ?? 'sections')));
+        if ($display === 'explorer') return 'case_study_explorer';
+        if ($display === 'grid') return 'case_study_grid';
+        if ($display !== 'auto') return '';
+
+        $count = 0;
+        foreach ($children as $child) {
+            if (!is_array($child) || str_replace('-', '_', (string) ($child['component'] ?? '')) !== 'block_highlight') continue;
+            $childData = is_array($child['data'] ?? null) ? $child['data'] : [];
+            if (($childData['render'] ?? true) === false || ($childData['layout'] ?? 'case_study') !== 'case_study') continue;
+            $count++;
+        }
+        return $count >= max(2, (int) ($data['case_study_explorer_min'] ?? 4)) ? 'case_study_explorer' : '';
     }
 
     private static function case_study(array $params, int $index): string
@@ -135,7 +176,8 @@ class project_page
         $right = null;
         foreach ($chunks as $i => $html) {
             if (!preg_match('/class="(block-highlight-case(?: [^"]*)?)"/', $html, $m, PREG_OFFSET_CAPTURE)
-                || str_contains($m[1][0], 'block-highlight-case-no-media')) {
+                || str_contains($m[1][0], 'block-highlight-case-no-media')
+                || str_contains($m[1][0], 'block-highlight-case-wide')) {
                 $right = null;
                 continue;
             }

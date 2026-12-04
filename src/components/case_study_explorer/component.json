@@ -1,0 +1,33 @@
+{
+  "name": "case_study_explorer",
+  "title": "Case Study Explorer",
+  "summary": "All case studies of a project in one section: a row of thumbnail tabs, the selected case study below.",
+  "description": "One section for many case studies (used by project_page when \"case_study_display\" is \"explorer\", or \"auto\" with 4+ case studies). Desktop: an anchor_index of the case studies as a column of tabs (thumbnail + title) beside the case study, exactly as tall as the case study (scrolls inside, fades at the hidden ends), with up / down chevrons for the previous / next case study that hide on the first / last one. Mobile: the same tabs as a scrolling row above the case study, with left / right chevrons (no scroll-spy). One case study at a time, rendered by block_highlight with \"layout\": \"case_panel\" (media at full width, then label + title + tags next to the text). Clicking a title switches the panel and puts its id in the URL, so #<case-id> links open that case study. \"items\": the block_highlight data of each case study. Each title gets a small thumbnail of its case study image (\"thumbnails\": false turns them off; case studies without an image keep their number). Spacing options (a number = px, a theme step xxs-3xl, a --variable or a css length): \"gap\" between the list and the case study on desktop (default 3xl, like project_screens), \"gap_mobile\" on tablet / mobile (default sm), \"items_gap\" between the tabs on desktop (default xs), \"items_gap_mobile\" (default xs), \"list_width\" of the desktop column (default 240px). Optional \"id\" (default case-studies), \"variant\", \"kicker\", \"title\", \"text\", \"count\" (texts default to project_page case_studies_* strings; {total} is replaced).",
+  "post_types": [
+    "project"
+  ],
+  "assets": {
+    "php": [
+      "assets/php/case_study_explorer.php"
+    ],
+    "scss": [
+      "assets/scss/**"
+    ],
+    "css": [
+      "assets/css/**"
+    ],
+    "js": [
+      "assets/js/case_study_explorer.js"
+    ]
+  },
+  "dependencies": [
+    "anchor_index",
+    "image",
+    "svg",
+    "block_highlight",
+    "section_head",
+    "section",
+    "utility_project_media",
+    "theme"
+  ]
+}

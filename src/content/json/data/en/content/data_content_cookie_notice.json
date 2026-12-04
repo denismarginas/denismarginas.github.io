@@ -4,7 +4,8 @@
     "expires_days": 365,
     "description_text": "By continuing to use this site, you consent to cookies that enhance your experience and analyze traffic.",
     "page_text": "For more details, please read our %s.",
-    "button_text": "Accept",
+    "button_text": "Accept all",
+    "reject_text": "Reject all",
     "page": {
         "button_text": "Privacy Policy"
     },

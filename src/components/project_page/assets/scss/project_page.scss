@@ -33,10 +33,10 @@
     --project-accent: var(--post-color-primary-on-dark, var(--post-color-primary, var(--dm-color-primary)));
     --project-accent-text: color-mix(in srgb, var(--project-accent) 70%, var(--dm-color-white));
     --project-bg: color-mix(in srgb, var(--project-accent) 4%, color-mix(in srgb, var(--dm-color-gray-dark) 55%, var(--dm-color-black)));
-    --project-panel: color-mix(in srgb, var(--project-accent) 5%, color-mix(in srgb, var(--dm-color-gray-dark) 80%, var(--dm-color-black)));
-    --project-panel-edge: color-mix(in srgb, var(--project-accent) 3%, color-mix(in srgb, var(--dm-color-gray-dark) 45%, var(--dm-color-black)));
+    --project-panel: color-mix(in srgb, var(--project-accent) 8%, color-mix(in srgb, var(--dm-color-gray-dark) 84%, var(--dm-color-black)));
+    --project-panel-edge: color-mix(in srgb, var(--project-accent) 5%, color-mix(in srgb, var(--dm-color-gray-dark) 63%, var(--dm-color-black)));
     --project-glow: color-mix(in srgb, var(--project-accent) 16%, var(--project-bg));
-    --project-surface: color-mix(in srgb, var(--project-accent) 5%, var(--dm-color-gray-dark));
+    --project-surface: color-mix(in srgb, var(--project-accent) 6%, color-mix(in srgb, var(--dm-color-gray-dark) 96%, var(--dm-color-white)));
     --project-ink: color-mix(in srgb, var(--dm-color-white) 92%, var(--dm-color-gray-light));
     --project-muted: var(--dm-color-gray-light);
     --project-line: rgb(from var(--dm-color-gray-light) r g b / 0.16);
@@ -46,6 +46,10 @@
 
   .title-divider::after {
     background-color: var(--project-accent);
+  }
+
+  .project-panel-surface {
+    @include radial-surface(var(--project-panel), var(--project-panel-edge), ellipse 75% 90% at 50% 50%);
   }
 
   .block-paragraph-card {
@@ -64,6 +68,10 @@
 
     &.content-section-panel {
       @include radial-surface(var(--project-panel), var(--project-panel-edge), ellipse 75% 90% at 50% 50%);
+
+      [mode="dark"] & {
+        box-shadow: inset 0 1px 0 var(--project-line), inset 0 -1px 0 var(--project-line);
+      }
     }
 
     &.content-section-dark {

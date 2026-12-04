@@ -23,6 +23,14 @@ class project_page_transitions
             ['target' => '.section-head', 'effect' => 'fade slide-bottom', 'distance' => '20px'],
             ['target' => '.project-videos', 'effect' => 'fade slide-bottom', 'distance' => '24px', 'delay' => 120],
         ]],
+        'case_study_explorer' => ['effect' => 'none', 'parts' => [
+            ['target' => '.section-head', 'effect' => 'fade slide-bottom', 'distance' => '20px'],
+            ['target' => '.case-study-explorer', 'effect' => 'fade slide-bottom', 'distance' => '24px', 'delay' => 120],
+        ]],
+        'case_study_grid' => ['effect' => 'none', 'parts' => [
+            ['target' => '.section-head', 'effect' => 'fade slide-bottom', 'distance' => '20px'],
+            ['target' => '.case-study-grid > .case-study-grid-card', 'effect' => 'fade slide-bottom', 'distance' => '24px', 'stagger' => 100, 'delay' => 100],
+        ]],
         'project_related' => ['effect' => 'none', 'parts' => [
             ['target' => '.section-head', 'effect' => 'fade slide-bottom', 'distance' => '20px'],
             ['target' => '.project-related-listing > li', 'effect' => 'fade slide-bottom', 'distance' => '24px', 'stagger' => 100, 'delay' => 100],

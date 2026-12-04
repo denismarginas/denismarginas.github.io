@@ -1,0 +1,27 @@
+{
+  "name": "case_study_grid",
+  "title": "Case Study Grid",
+  "summary": "All case studies of a project in one section, as a 2-column grid of cards.",
+  "description": "One section with every case study as a card (used by project_page when \"case_study_display\" is \"grid\"): media on top, then label + title + tags and the text, rendered by block_highlight with \"layout\": \"case_panel\". A case study with \"grid_wide\": true in its data spans the whole row (media beside the text on desktop) and is shown first; with an odd number of case studies and none marked, the last one spans the row. One column below md. \"items\": the block_highlight data of each case study. Optional \"id\" (default case-studies), \"variant\", \"kicker\", \"title\", \"text\", \"count\" (texts default to project_page case_studies_* strings; {total} is replaced), \"gap\" between the cards on desktop (default lg) and \"gap_mobile\" (default sm): a number = px, a theme step xxs-3xl, a --variable or a css length.",
+  "post_types": [
+    "project"
+  ],
+  "assets": {
+    "php": [
+      "assets/php/case_study_grid.php"
+    ],
+    "scss": [
+      "assets/scss/**"
+    ],
+    "css": [
+      "assets/css/**"
+    ]
+  },
+  "dependencies": [
+    "block_highlight",
+    "section_head",
+    "section",
+    "utility_project_media",
+    "theme"
+  ]
+}

@@ -433,6 +433,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in Prestashop 1.7 for tools, machine parts and agricultural and industrial equipment. I heavily customized the theme through HTML, CSS and JavaScript, and products that cannot be ordered online get two buttons: one to call and one to request details by email. The contact form was built by editing TPL, HTML and CSS around Contact Form 7. Products were imported by CSV from the previous WordPress site, and the shop stays permanently connected to the eMAG marketplace through an API feed module."
           }
@@ -736,6 +737,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in Prestashop 1.7 that works as a product catalog. Instead of a cart, each product has phone and email contact buttons, plus a WhatsApp button whose message changes at certain times. The contact form was built by editing TPL, HTML and CSS around Contact Form 7, and the request form fills in the customer's details and the product name automatically. The shop uses Prestashop Addons modules such as JoliSearch and Amazing Gallery, and exports its products as a feed through a custom PHP script."
           }
@@ -755,6 +757,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "grid_wide": true,
               "title": "Auto-filled Request Form",
               "image": "highlights/auto-filled-request-form/prestashop-ctf7-autocomplet-data.webp",
               "text": "This is the Contact Form 7 module, but modified (with PHP, TPL and JavaScript), so that it takes over the user data: name, email, phone and automatically fills them in the form. On the product page is displayed a button to request an offer, and it displays the form form but autocompletes the message field with a text containing the name of the desired product I want to receive an offer for this product: product-name.",
@@ -903,6 +906,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "165 photos and 8 videos made for Agromir's products and social media: product banners and promotional images, short video ads presenting the product range, and a 3D tire animation made in Blender and rendered with Eevee."
           }
@@ -913,6 +917,8 @@
             "data": {
               "title": "Video Advertisement - Minimalist Products Showcase",
               "slider": "highlights/media-video-editing/",
+              "case_media": "slider",
+              "show_numbers": false,
               "video": "src/content/vid/projects/agromir-media/videos_1/agromir_7_advertisement.webm",
               "text": "Video advertisement made from scratch to present product categories or services in a short, minimalist way. Using this video template, I created four videos for four different companies, adapting the products, colors and branding for each one of them.",
               "tags_title": "Software used",
@@ -924,6 +930,8 @@
             "data": {
               "title": "3d - Tire Animation",
               "slider": "highlights/media-3d-tire-animation/",
+              "case_media": "slider",
+              "show_numbers": false,
               "video": "src/content/vid/projects/agromir-media/videos_2/agromir_5_advertisement.webm",
               "text": "A simple yet dynamic animation created in Blender, featuring a free 3D car tire model that gracefully falls from the top to the ground. The scene is rendered with Eevee for fast, high-quality visuals and enhanced with smooth camera movement, gradually closing in on the falling object to create a cinematic effect—perfect for a video advertisement.",
               "tags": ["Blender", "Eevee"],
@@ -1225,6 +1233,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in Prestashop 1.7, specialized in dresses for girls. Customers can pay by card through the PayU module. I built the contact form by customizing the TPL, HTML and CSS of the theme and embedding a WordPress page with Contact Form 7. I also handled SEO optimization for the shop."
           }
@@ -1237,6 +1246,7 @@
               "slider": "highlights/seo-optimization/",
               "case_media": "slider",
               "show_numbers": false,
+              "text": "SEO for indexing on Google, Bing and other search engines: meta titles and descriptions, clean headings and URLs, image alt texts and a sitemap, plus faster loading with optimized images, CSS and JavaScript. Checked with Google Lighthouse: 92 at SEO, 85 at Performance and 93 at Best Practices.",
               "tags": ["SEO", "Google Lighthouse"]
             }
           }
@@ -1819,6 +1829,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "151 photos and 4 videos made for Bus-Vip's social media: square, wide and ultra wide promotional banners, plus animated video ads, including a map animation showing the most used transport routes and a car animation, made in After Effects and Sony Vegas Pro."
           }
@@ -1829,6 +1840,8 @@
             "data": {
               "title": "Video Advertisement - Map Animation",
               "slider": "highlights/media-video-editing-map-animation/",
+              "case_media": "slider",
+              "show_numbers": false,
               "video": "src/content/vid/projects/busvip-media/videos_3/busvip_2_advertisement.webm",
               "text": "Video ad for a transport company showcasing the most used transport services between locations, made with BCC, Sapphire, RSMB and MBL effects.",
               "tags_title": "Software used",
@@ -1840,6 +1853,8 @@
             "data": {
               "title": "Video Advertisement - Car Animation",
               "slider": "highlights/media-video-editing-car-animation/",
+              "case_media": "slider",
+              "show_numbers": false,
               "video": "src/content/vid/projects/busvip-media/videos_2/busvip_3_advertisement.webm",
               "text": "Simple car animation for Busvip, a transport company, designed to engage customers, made with BCC, Sapphire, RSMB and MBL effects.",
               "tags_title": "Software used",
@@ -3223,6 +3238,7 @@
         "urls": [
           {
             "url": " https://forms.gle/vTHeLVkc1TwXCxBJA",
+            "svg": "socials-google-forms",
             "text": "Google Form"
           },
           {
@@ -3354,6 +3370,7 @@
           },
           {
             "url": " https://forms.gle/vTHeLVkc1TwXCxBJA",
+            "svg": "socials-google-forms",
             "text": "Google Form"
           },
           {
@@ -3529,6 +3546,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Portfolio website hosted on GitHub Pages, built with PHP, SCSS, JavaScript and HTML, using Prepros, VS Code and PhpStorm. Pages and projects are rendered in bulk from data, the design is fully responsive with a dark and light theme switcher, and colors and fonts are easy to customize through SCSS. The site is optimized for SEO, and the full details are in the GitHub README."
           }
@@ -3649,6 +3667,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "4 photos and 1 video made in March 2020 for DS Auto Center: a series of social media banners promoting the company and its services, and an edited company presentation video that introduces the business to new customers."
           }
@@ -4029,6 +4048,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Presentation website made in WordPress with Elementor, Slider Revolution and Contact Form 7. In 2025 I added a custom submission form: users pick items from an image gallery and arrange them on a canvas, with drag, resize and rotate, like a simple design editor. The final layout is captured with html2canvas and sent as an image with the form email."
           }
@@ -4298,6 +4318,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in Prestashop 1.7, with products imported and updated from another store's CSV feed. I wrote custom PHP scripts, run as cron jobs, that create categories, brands and products, upload images, update stock and prices with an added percentage, and disable products missing from the feed. At the last update the shop handled over 4000 products. Payments go through MobilPay, and the contact form uses Contact Form 7 from an embedded WordPress page."
           }
@@ -4749,6 +4770,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Maintenance of a WordPress website: troubleshooting, code changes, plugin updates and CSS changes to the theme. I redesigned a few pages with Elementor and optimized the homepage images, upscaled to 2500px with Topaz Gigapixel AI and replaced with compressed versions. I added a live AJAX search bar to the menu with the Advanced Search and Mega Menu modules, modified to hide the item type and translated in part to Romanian. I also built HTML and CSS newsletter templates from the provided images, texts and links."
           }
@@ -4757,8 +4779,10 @@
           {
             "component": "block_highlight",
             "data": {
+              "grid_wide": true,
               "title": "Live AJAX Search",
               "image": "highlights/maintenance-website/search/web-search.webp",
+              "case_layout": "wide",
               "text": "Search bar added to the site menu with the Advanced Search and Mega Menu modules. The results show live through AJAX while typing.<br>I modified the Advanced Search module files so the results no longer show the type of the item found, and translated part of the interface to Romanian.",
               "tags": [
                 "WordPress",
@@ -4773,6 +4797,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "grid_wide": true,
               "title": "Newsletter Templates",
               "text": "HTML and CSS email newsletter templates, built from the images, links and a DOCX document with the texts provided for each campaign.<br>The images were uploaded to the site host through FileZilla and cPanel, so they load in every mail client.",
               "tags": ["HTML", "CSS", "Email Templates", "FileZilla", "cPanel"],
@@ -5093,6 +5118,12 @@
         "data": {
           "overview": {
             "text": "Maintenance of the company's WordPress website during my time at Netex Romania, my second job, from December 2021. I fixed back end bugs and theme PHP files, made code changes, updated plugins and solved various issues. Besides this site, I maintained several other websites, and my most important project there was the redesign of the Reifen Direkt websites."
+          },
+          "screens": false,
+          "gallery": {
+            "single_title": "Job application banner",
+            "single_label": "Recruitment banner",
+            "single_text": "Banner made for Netex Romania for universities to share with their students, inviting them to apply for a job at the company. Open it to see it full size."
           }
         },
         "children": []
@@ -5323,6 +5354,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Company presentation website made in WordPress with Elementor and Contact Form 7. I built part of the pages and worked on the SEO optimization together with a colleague. At Pia Soft Product, where I worked for 3 years and 1 month from October 2019, I delivered over 30 websites in WordPress and Prestashop and over 2000 photo and video media pieces for promotions."
           }
@@ -5467,6 +5499,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "19 photos and 1 video made for Pia Soft Product between 2019 and 2022: the redesigned company logo in several versions, promotional images edited in Photopea, both newer and older, and a video ad presenting the company's services."
           }
@@ -5756,6 +5789,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Website made in WordPress with Elementor and PHP Everywhere for contests and promotions. I built over 20 custom PHP forms, each designed from the campaign PSD images, some with their own functions. A typical form validates every field, accepts each invoice code only once, checks the campaign dates, compresses and stores the uploaded receipt image, saves the entry in its own SQL table and lets admins export the data as CSV. Some pages also use JavaScript and CSS animations."
           }
@@ -5766,6 +5800,8 @@
             "data": {
               "title": "Campaign Registration Form",
               "slider": "highlights/promotional-campaign-registration-form/",
+              "case_media": "slider",
+              "show_numbers": false,
               "text": "Single Form Page made with PHP, HTML, CSS, JavaScript and SQL. The PHP code works in this way: You get the data from form and at the submit button it will create a database if it does not exist, will verify the data, all check boxes must be checked, the input fields must be non empty, one radio box must be checked, the code from invoice with the phone number must be unique and used only once in the database (in this example), the data submit must be within the set data range (begin date - end date) and the file upload must be an image in JPG, PNG or GIF format with maximum size of 40 Mb. If the conditions are met, the image file will be compressed and saved in a folder with the name of SQL table name in wp-content, the data will be saved in a SQL table from data base with a URL for image, and in the final, the page will reload and instead of the form content will show a specific banner for success status.<br>If the conditions are not met, a specific error message will be displayed below each field, and if the invoice code was previously used in the database, a pop-up message with a specific error message will be displayed or a banner will be displayed. If the campaign has started, the submit button from the form will not appear or a banner will appear instead of the form, if the campaign is over, a banner will appear instead of the form. A button to download CSV data from data base will show if you are an admin or editor of WordPress, or if you have the credentials from code inserted in URL. The form is implemented with PHP Everywhere widget and Elementor page builder.",
               "tags": [
                 "PHP",
@@ -6002,6 +6038,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Static HTML pages for the redesign of Reifen Direkt, recreated from Zeplin designs on a local Node.js server with HTML, SCSS, Bootstrap 5, JavaScript and jQuery. Some pages needed interactive features, which I built with jQuery, and I met with the back end team to agree on the template changes needed in a few cases."
           }
@@ -6152,6 +6189,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Website made in WordPress with Elementor and WooCommerce for school projects, contests, courses and a shop. I wrote custom PHP code integrated with WooCommerce Points and Rewards and WooCommerce Memberships, so users can upload articles based on bought upload credits or a subscription. Accepted files are published on the site and stored in a SQL database, and payments are made by card through EuPlatesc."
           }
@@ -6162,6 +6200,8 @@
             "data": {
               "title": "Paid Article Upload System",
               "slider": "highlights/paid-article-upload-system/",
+              "case_media": "slider",
+              "show_numbers": false,
               "text": "This project have a custom PHP code integrated with 2 modules that which allows you uploading files depending on the number of uploads or depending on the subscription. The number of uploads and subscriptions can be purchased with payment by card. The files accepted by the administrator will be displayed on the site and stored in a SQL database.<br>When logged in, administrators see the uploads waiting for review directly on the listing pages, where they can verify, publish or delete each one without opening the WordPress dashboard.",
               "tags": [
                 "PHP",
@@ -6332,6 +6372,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in Prestashop 1.6 for nail powders, liquids and accessories, supplied by Revel Nail and sold by Avadores as Revel Nail Romania. I modified a shortcut module through TPL to show a Facebook login button, and changed the MobilPay module with TPL and PHP so card payment is disabled for some products. I also handled the shop's SEO optimization."
           }
@@ -6471,6 +6512,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "134 photos and 5 videos made for Revel Nail: advertising banners, product promotions and seasonal campaigns like Black Friday and Winter Sales, edited in Photopea and Photoshop and upscaled with Topaz Gigapixel AI, plus video ads for social media."
           }
@@ -6481,6 +6523,8 @@
             "data": {
               "title": "Photo Editing - Banners",
               "slider": "highlights/media-photo-editing-banner/",
+              "case_media": "slider",
+              "show_numbers": false,
               "text": "Professional photo editing for advertising banners, product promotions, and seasonal campaigns like Black Friday and Winter Sales. Using Photopea and Photoshop for advanced editing, Topaz Gigapixel AI for high-quality upscaling, and free resources from Freepik and Unsplash for creative assets. While some banners are designed from scratch without PSD templates, others utilize free templates for efficiency—ensuring visually striking and effective promotional materials.",
               "tags_title": "Software used",
               "tags": [
@@ -7122,10 +7166,12 @@
           },
           {
             "url": "https://forms.gle/XzfTBkvepUoUte2b9",
+            "svg": "socials-google-forms",
             "text": "Google Form"
           },
           {
             "url": "https://discord.gg/b9YQecx",
+            "svg": "socials-discord",
             "text": "Discord"
           },
           {
@@ -7135,6 +7181,7 @@
           },
           {
             "url": "https://steamcommunity.com/groups/strikerproduction",
+            "svg": "socials-steam",
             "text": "Steam"
           }
         ]
@@ -7151,6 +7198,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "137 photos and over 63 videos from Striker Production, where I edit video game and real life footage, organize video editing contests with sponsors and work with clients. The collection includes 3D Blender renders with custom models, textures and lighting, plus video game edits made for titles like CS:GO, GTA V, PUBG, Rust and War Thunder, with the best moments gathered in the showreel."
           },
@@ -7160,6 +7208,8 @@
           {
             "component": "block_highlight",
             "data": {
+              "grid_wide": true,
+              "collapse": "paragraph",
               "title": "Showreel 2016 - 2022",
               "id": "showreel",
               "video": "src/content/vid/projects/strikerproduction-media/showreel/striker_production_showreel_2016_2022.webm",
@@ -7201,6 +7251,8 @@
             "data": {
               "title": "Video Editing - Video Games Edits",
               "slider": "highlights/media-video-editing-games/",
+              "case_media": "slider",
+              "show_numbers": false,
               "text": "Over 63 cinematic video game edits made for Striker Production in CS:GO, GTA 5, PUBG, Rust and War Thunder: recording the in-game cinematics, then editing them to the music with effects and transitions. Every edit was upscaled from Full HD to 4K with Topaz Video Enhance AI, and the best moments are gathered in the Showreel 2016 - 2022.",
               "tags_title": "Software used",
               "tags": ["AAE", "SV", "Photopea", "Topaz Video Enhance AI"]
@@ -7358,6 +7410,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "4 photos and 41 videos made on demand for customers around the world who asked for Striker Production style content: intros, logo animations, clan intros and montages with cinematics, VFX and 3D effects. The showreel gathers the best moments from the edits made between 2017 and 2021, next to photos from the customers' orders."
           },
@@ -7505,6 +7558,9 @@
       {
         "component": "project_page",
         "data": {
+          "gallery": false,
+          "hero": {"targets": {"gallery": "case-studies"}},
+          "case_study_display": "grid",
           "overview": {
             "text": "Hosted in 2016, the first video editing contest by Striker Production was designed to discover and reward top editing talent. Entries were evaluated on creativity, content execution (storytelling, cuts, intro/outro and cinematics), VFX, SFX and overall flow, especially audio synchronization. After the submission deadline, the final results were published and the prizes were awarded to the winners."
           },
@@ -7518,6 +7574,19 @@
               "id": "showreel",
               "video": "src/content/vid/projects/strikerproduction-editing-contest-video-media/showreel/strikerproduction_video_editing_contests_showreel.webm",
               "text": "Showreel of the Video Editing Contest, the first competition hosted by Striker Production, in 2016, to discover and reward top editing talent. It gathers standout moments from the submitted entries, judged on creativity, storytelling, cuts, intro and outro, cinematics, VFX, SFX and overall flow, especially the synchronization with the music."
+            }
+          },
+          {
+            "component": "block_highlight",
+            "data": {
+              "title": "Contest Video Background",
+              "image": "media/media-competition-video-bg/media-competition-video-bg.webp",
+              "text": "Background artwork made for the contest videos: two character cutouts on a cyan stripe in the Striker Production colors, with the middle left free for the titles and the video frame.",
+              "tags_title": "Software used",
+              "tags": [
+                "Photo Editing",
+                "Photopea"
+              ]
             }
           },
           {
@@ -7703,6 +7772,8 @@
       {
         "component": "project_page",
         "data": {
+          "gallery": {"exclude": ["media-competition-rust-bg"]},
+          "case_study_display": "grid",
           "overview": {
             "text": "Rust Editing Contest is a series of video editing competitions for advanced editors and for new editors with potential, started in 2018 and run for 8 editions. Each edition provided a pack of pre-rendered Rust clips and a pack of Rust sounds, and some also included demos for editors who wanted to record their own cinematics. Besides the prizes, the contest gave great exposure to the winners."
           },
@@ -7721,6 +7792,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "image": "media/media-competition-rust-bg/media-competition-rust-bg.webp",
               "label": "Contest rules",
               "title": "Judging & prizes",
               "text": "Entries were judged on creativity, content execution (clip cuts, story, start, ending, cinematics and others), VFX, SFX and flow (synchronization with the music and other sound aspects). After the deadline, the results were published and the winners received their prizes.<br><br>The host received no monetary benefit: the contests were crowdfunded, and sponsors could increase the prize pool through the Discord server. The community could also help with the demo recordings, where faking the in-game action needed many players."
@@ -7834,6 +7906,8 @@
       {
         "component": "project_page",
         "data": {
+          "gallery": {"exclude": ["media-competition-pubg-bg"]},
+          "case_study_display": "grid",
           "overview": {
             "text": "The first Striker Production video editing contest with PUBG pre-rendered video clips. Editors received the clips and a contest intro, then made their own edits, judged on creativity, content execution, VFX, SFX and flow. After the deadline, the results were published and the winners received their prizes."
           },
@@ -7852,6 +7926,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "image": "media/media-competition-pubg-bg/media-competition-pubg-bg.webp",
               "label": "Contest rules",
               "title": "Judging & entries",
               "text": "Entries were judged on creativity, content execution (clip cuts, story, start, ending, cinematics and others), VFX, SFX and flow (synchronization with the music and other sound aspects). By submitting an entry with the contest intro, participants assigned the rights to use their content. Each video needed at least 10 seconds of the provided clips, without the intro.<br><br>Registration was unlimited and done only through the contest form, with a PayPal or Steam account to receive the prize. The intro could be modified as long as it stayed clean and its text readable, and 3D footage was allowed if it referenced the game."
@@ -7965,6 +8040,8 @@
       {
         "component": "project_page",
         "data": {
+          "gallery": {"exclude": ["media-competition-csgo-bg"]},
+          "case_study_display": "grid",
           "overview": {
             "text": "A video editing competition with CS:GO pre-rendered video clips and demos, where editors made their own edits using the contest intro. Entries were judged on creativity, content execution, VFX, SFX and flow, and after the deadline the results were published and the winners received their prizes."
           },
@@ -7983,6 +8060,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "image": "media/media-competition-csgo-bg/media-competition-csgo-bg.webp",
               "label": "Contest rules",
               "title": "Judging & entries",
               "text": "Entries were judged on creativity, content execution (clip cuts, story, start, ending, cinematics and others), VFX, SFX and flow (synchronization with the music and other sound aspects). By submitting an entry with the contest intro, participants assigned the rights to use their content. Each video needed at least 10 seconds of the provided clips, without the intro.<br><br>Registration was unlimited and done only through the contest form, with a PayPal or Steam account to receive the prize. The intro could be modified as long as it stayed clean and its text readable, and 3D footage was allowed if it referenced the game."
@@ -8096,6 +8174,8 @@
       {
         "component": "project_page",
         "data": {
+          "gallery": {"exclude": ["media-competition-codmw3-bg"]},
+          "case_study_display": "grid",
           "overview": {
             "text": "A COD:MW3 video editing competition for people with potential and creativity in video editing. Editors received packs of pre-rendered clips and demos to record their own footage, and after the deadline the results were published and the winners received their prizes."
           },
@@ -8114,6 +8194,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "image": "media/media-competition-codmw3-bg/media-competition-codmw3-bg.webp",
               "label": "Contest rules",
               "title": "Judging & entries",
               "text": "Entries were judged on creativity, content execution (clip cuts, story, start, ending, cinematics and others), VFX, SFX and flow (synchronization with the music and other sound aspects). By submitting an entry with the contest intro, participants assigned the rights to use their content. Each video needed at least 10 seconds without the intro, made with the provided clips or with own clips recorded from the provided demos. Using every pack or clip was not required, but entries without the contest clips or demos were not accepted.<br><br>Registration was unlimited and done only through the competition form, with a PayPal account to receive the prize. The intro could be modified as long as it stayed clean and its text readable, and 3D footage was allowed if it referenced the game or the provided demos."
@@ -8217,10 +8298,12 @@
           },
           {
             "url": "https://forms.gle/XzfTBkvepUoUte2b9",
+            "svg": "socials-google-forms",
             "text": "Google Form"
           },
           {
             "url": "https://discord.gg/b9YQecx",
+            "svg": "socials-discord",
             "text": "Discord"
           },
           {
@@ -8230,6 +8313,7 @@
           },
           {
             "url": "https://steamcommunity.com/groups/strikerproduction",
+            "svg": "socials-steam",
             "text": "Steam"
           }
         ]
@@ -8981,6 +9065,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "1 photo and 2 videos made in June and July 2021 for Transport Osian: a promotional banner and two animated car video ads made for social media, presenting the transport services in a short and dynamic format."
           }
@@ -8991,6 +9076,8 @@
             "data": {
               "title": "Video Advertisement - Car Animation",
               "slider": "highlights/media-video-editing-car-animation/",
+              "case_media": "slider",
+              "show_numbers": false,
               "text": "Minimalist cartoon animation (1920x1080, 30 FPS) of a car carried on a transport platform, made to explain in a few seconds the transport services the company provides. Animated in Sony Vegas Pro 16 with graphics drawn in Photopea, plus BCC, Sapphire, RSMB and MBL effects.",
               "tags_title": "Software used",
               "tags": ["SV", "Photopea"]
@@ -10401,6 +10488,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in WordPress with WooCommerce and Elementor Pro, from a Figma design, where parents buy subscriptions for kids camps such as summer and English camps. Users create an account and add their children, then pick a child on each camp product, built with custom PHP and jQuery and the Product Add-Ons Ultimate plugin. Vouchers apply automatically only under conditions based on the number of weeks and the children in the account. Later I added a private admin page to assign registered children to groups, with advanced filters, and a script that exports any table to CSV, including the custom fields hidden in toggles."
           }
@@ -11241,6 +11329,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in WordPress with WooCommerce, Elementor Pro, ACF and Yoast SEO, for buying and selling metal coins and bars. Product prices update every 2 minutes from a metal price API, through a custom cron event and ACF fields per product (metal, currency, weight unit, weight and markup), with validation so a price is never 0 or invalid. The header shows live metal prices and a price graph in a popup. Users can sell products back with instant buy, quantity discounts apply automatically, and deposits are possible at checkout, where prices stay locked for 5 minutes. The site was also optimized for performance and SEO."
           }
@@ -11260,6 +11349,7 @@
           {
             "component": "block_highlight",
             "data": {
+              "grid_wide": true,
               "title": "Live Pricing Updates",
               "image": "highlights/banners/banner_bullionhouse_api.webp",
               "text": "Product prices for gold, silver, and platinum are automatically updated every 2 minutes, ensuring accurate and up-to-date values powered by a reliable metal price API. This functionality was custom-built using advanced code and ACF fields tailored for each WooCommerce product. Key fields include metal type, currency, weight unit (oz/gram), weight, and markup—enabling precise calculations for dynamic pricing.",
@@ -11727,6 +11817,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in WordPress with WooCommerce, Elementor Pro, ACF and Yoast SEO, where some users are resellers with their own coupons. A Resellers custom post type is linked to user accounts and lists the assigned coupons in My Account, with shareable links in the format [Product URL]/?r={Reseller ID}&c={Coupon}. When a link has valid parameters, the product page shows the reseller details and the coupon is applied. Since WooCommerce does not change product prices for coupons, custom code shows the discounted price on the product, in the mini cart and in the cart total."
           }
@@ -12839,6 +12930,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Maintenance of a WordPress shop with WooCommerce and Elementor Pro, with small adjustments and two custom shortcodes. The first is a mini cart where users increase or decrease product quantities with JavaScript and AJAX. The second is a responsive free shipping bar that shows how much is left to the threshold, updated live through a custom API that returns the cart total and currency."
           }
@@ -13341,6 +13433,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "explorer",
           "overview": {
             "text": "Cruise booking website made in WordPress with WooCommerce and Elementor Pro, a 100% replica of an existing website. Tours are products with variations for capacity, duration and boat type, plus custom fields from Product Add-Ons Ultimate for guests, departure location, restaurant stop and departure time. Custom JavaScript keeps the visual option blocks in sync with the variations, updates the deposit when the variation changes, limits the number of guests by boat capacity, styles the number inputs, changes the button text after a date is picked and filters boats by passengers."
           }
@@ -14769,6 +14862,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Custom platform made in WordPress with Elementor Pro, Secure Custom Fields and Dynamic Content for Elementor, where users create offers for products or services, mostly travel experiences, or receive offers from others. Registration works with a signup form or Google Login, and new accounts confirm their email with a 15 minute code sent in a custom HTML email. Each offer needs terms accepted by both sides, as a service exchange or a payment, with WooCommerce ready for online payments. Every offer has its own messaging area with an activity log, My Account manages offers, terms and messages, and users rate each other after an offer is completed."
           }
@@ -15316,6 +15410,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Online shop made in WordPress with WooCommerce and Elementor Pro, where I rebuilt a WoodMart theme layout in the Hello theme while keeping the same appearance. Complex elements were recreated with Unlimited Elements, Dynamic Content for Elementor and Code Snippets, and the free shipping progress bar uses custom PHP and JavaScript. When a product is added to the cart, an Elementor popup with a custom query shows its cross sell products, only if it has any."
           }
@@ -15568,6 +15663,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "WordPress plugin made in PHP, JavaScript, HTML and CSS that turns a website into an independent multi vendor marketplace, without WooCommerce. Users buy time limited subscriptions with a quota, such as 1 shop and up to 6 products, and become sellers with a frontend dashboard for sales and earnings. Transactions are direct between people, without card payments, with an automatic Mark as Sold system and email notifications for buyers and sellers. It has its own cart, checkout and account pages, plus a one click demo data import."
           }
@@ -15801,6 +15897,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Presentation website made in WordPress with Elementor Pro and Yoast SEO, from a Figma design, with AI assisted texts and images from the client and royalty free sources. It includes a real estate portal for agents and brokers, where Dynamic.ooo powers conditional logic, live form previews and multi step submissions. Custom PHP snippets handle data processing, user profile connections and email notifications, and custom JavaScript handles input sanitizing, review summaries and interface behavior."
           }
@@ -15939,6 +16036,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Presentation website made in WordPress with Elementor Pro and Yoast SEO, translating a Figma design into Elementor widgets. The texts were written with the help of AI tools, and the images come from the client and royalty free sources, matched to each section."
           }
@@ -16724,6 +16822,7 @@
       {
         "component": "project_page",
         "data": {
+          "case_study_display": "grid",
           "overview": {
             "text": "Presentation website made in WordPress with Elementor Pro and Yoast SEO. About half of the layout comes from Figma templates I designed myself, translated into Elementor widgets. The texts were written with the help of AI tools, the images were provided by the client, and the website was optimized for SEO."
           }
@@ -17327,7 +17426,7 @@
     },
     "data": {
       "seo": {
-        "title": "Denis Marginas Portfolio & CMS",
+        "title": "Denis Marginas GitHub Pages CMS Presentation Website",
         "description": "My current portfolio at denismarginas.github.io, built with my own file-based PHP CMS and static site generator: JSON content, reusable components, bulk HTML render and a Romanian version translated in the browser.",
         "slug": "denismarginas-portfolio-cms",
         "index": false

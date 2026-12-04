@@ -4,7 +4,8 @@
     "expires_days": 365,
     "description_text": "Continuând să utilizați acest site, sunteți de acord cu utilizarea cookie-urilor, care îmbunătățesc experiența dumneavoastră și analizează traficul.",
     "page_text": "Pentru mai multe detalii, vă rugăm să consultați pagina noastră dedicată: %s.",
-    "button_text": "Acceptă",
+    "button_text": "Acceptă tot",
+    "reject_text": "Respinge tot",
     "page": {
         "button_text": "Politica de confidențialitate"
     },

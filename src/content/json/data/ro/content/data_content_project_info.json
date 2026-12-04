@@ -37,8 +37,8 @@
         }
     ],
     "items_display": "both",
-    "in_progress_text": "În desfășurare",
-    "date_format": "j M Y",
+    "in_progress_text": "În lucru",
+    "date_format": "M j, Y",
     "cookie_settings": true,
     "copyright": {
         "text": "© Toate drepturile rezervate,",

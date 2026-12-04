@@ -10,7 +10,7 @@ class cookie_settings
         $text = self::str($data['text'] ?? '');
         $label = self::str($data['label'] ?? '') ?: (self::str($notice['settings']['button_label'] ?? '') ?: PlatformTextService::ui('cookie_settings', 'Cookie settings'));
         $class = self::str($data['class'] ?? '') ?: 'cookie-settings-button';
-        $icon = array_key_exists('svg', $data) ? self::str($data['svg']) : 'settings';
+        $icon = array_key_exists('svg', $data) ? self::str($data['svg']) : 'cookie';
 
         $svg = $icon !== '' ? PlatformComponentRenderer::render('svg', ['icon' => $icon, 'class' => 'cookie-settings-icon']) : '';
         $textHtml = $text !== '' ? '<span class="btn-text">' . self::e($text) . '</span>' : '';

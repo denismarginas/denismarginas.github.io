@@ -24,7 +24,9 @@ class cookie_notice
 
         return PlatformTemplateRenderer::render([
             'text_html' => self::e($description) . self::page_sentence($cfg),
-            'button_text' => self::e(self::str($cfg['button_text'] ?? '') ?: 'Accept'),
+            'button_text' => self::e(self::str($cfg['button_text'] ?? '') ?: 'Accept all'),
+            'reject_text' => self::e(self::str($cfg['reject_text'] ?? '') ?: 'Reject all'),
+            'cookie_icon' => PlatformComponentRenderer::render('svg', ['icon' => 'cookie', 'class' => 'cookie-notice-cookie']),
             'settings_label' => self::e($settingsLabel),
             'settings_icon' => PlatformComponentRenderer::render('svg', ['icon' => 'settings', 'class' => 'cookie-notice-icon']),
             'settings_title' => self::e(self::str($settings['title'] ?? '') ?: $settingsLabel),
