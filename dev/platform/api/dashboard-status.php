@@ -63,12 +63,13 @@ function platform_dashboard_jobs(string $lang, bool $useFolders, string $extensi
 
     foreach (platform_get_post_types() as $t) {
         foreach ((PlatformDataService::get_data(platform_dashboard_data_name($t['file'])) ?? []) as $entry) {
-            if (is_array($entry)) $add($entry, 'post', (string) $t['post_type'], (string) $t['root'], (string) $t['file']);
+            if (!is_array($entry) || trim((string) ($entry['settings']['popup'] ?? '')) !== '') continue;
+            $add($entry, 'post', (string) $t['post_type'], (string) $t['root'], (string) $t['file']);
         }
     }
     foreach (platform_get_routable_collection_types() as $t) {
         foreach ((PlatformDataService::get_data(platform_dashboard_data_name($t['file'])) ?? []) as $entry) {
-            if (!is_array($entry) || (($entry['settings']['render'] ?? true) === false)) continue;
+            if (!is_array($entry) || (($entry['settings']['render'] ?? true) === false) || trim((string) ($entry['settings']['popup'] ?? '')) !== '') continue;
             $add($entry, 'collection', (string) $t['post_type'], (string) $t['root'], (string) $t['file']);
         }
     }

@@ -435,16 +435,23 @@
 
 .platform-ds-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   max-height: 240px;
+  overflow-x: hidden;
   overflow-y: auto;
   margin: 0;
   padding: 0 6px 6px;
   list-style: none;
 
+  li {
+    min-width: 0;
+  }
+
   a {
     display: flex;
     align-items: center;
     gap: 8px;
+    min-width: 0;
     padding: 6px 8px;
     border-radius: var(--platform-radius-sm);
     color: var(--platform-text);
@@ -470,6 +477,7 @@
 }
 
 .platform-ds-row-title {
+  flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
