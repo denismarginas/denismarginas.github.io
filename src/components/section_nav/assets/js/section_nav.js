@@ -61,6 +61,10 @@
     document.querySelectorAll('[data-section-nav]').forEach(setup);
   }
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-section-nav]').forEach(setup);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

@@ -30,6 +30,10 @@ function platform_compile_language(array $state, string $lang, callable $emit, a
         if (!$posts) continue;
         foreach ($posts as $post) {
             if (($t['kind'] ?? '') === 'collection' && ($post['settings']['render'] ?? true) === false) continue;
+            if (trim((string) ($post['settings']['popup'] ?? '')) !== '') {
+                if (isset($post['_id'])) @unlink(ENGINE_PROJECT_ROOT . '/dist/' . platform_dist_rel_path((string) $post['_id'], $postType, $state['html_compile_folder'], $t['root'] ?? ''));
+                continue;
+            }
             $jobs[] = [
                 'post' => $post,
                 'post_type' => $postType,

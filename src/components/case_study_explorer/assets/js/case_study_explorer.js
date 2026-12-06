@@ -152,6 +152,10 @@
         document.querySelectorAll('[data-case-study-explorer]').forEach(setup);
     }
 
+    document.addEventListener('dm:content', function (event) {
+        event.target.querySelectorAll('[data-case-study-explorer]').forEach(setup);
+    });
+
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();

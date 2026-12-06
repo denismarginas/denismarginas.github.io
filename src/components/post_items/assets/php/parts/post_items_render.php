@@ -26,7 +26,7 @@ class post_items_render extends post_items_item
         $currentId = self::current_id($data);
 
         $posts = array_filter($posts, fn (array $post): bool =>
-            ($post['settings']['render'] ?? true) !== false
+            (($post['settings']['render'] ?? true) !== false || trim((string) ($post['settings']['popup'] ?? '')) !== '')
             && !($currentId !== '' && self::post_id($post) === $currentId)
             && !self::is_excluded($post, $excludeBy)
             && self::passes_filter($post, $filterBy)

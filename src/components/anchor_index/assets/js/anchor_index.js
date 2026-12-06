@@ -59,6 +59,10 @@
         document.querySelectorAll('[data-anchor-index]').forEach(setup);
     }
 
+    document.addEventListener('dm:content', function (event) {
+        event.target.querySelectorAll('[data-anchor-index]').forEach(setup);
+    });
+
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 })();

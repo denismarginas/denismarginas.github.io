@@ -73,6 +73,10 @@
     document.querySelectorAll('[data-project-videos]').forEach(setup);
   }
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-project-videos]').forEach(setup);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

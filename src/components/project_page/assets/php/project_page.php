@@ -27,6 +27,8 @@ class project_page
         if (empty($post)) return '';
         $shared = array_intersect_key($data, array_flip(self::PASSTHROUGH));
 
+        $popup = ($data['popup'] ?? false) === true;
+        if ($popup) $data = array_merge($data, ['marquee' => false, 'nav' => false]);
         $hero = self::part($data, 'hero', 'project_hero', $shared);
         $marquee = self::part($data, 'marquee', 'project_taxonomy_marquee', $shared);
 
@@ -100,7 +102,7 @@ class project_page
         foreach ($children as $child) {
             if (!is_array($child)) continue;
             $name = str_replace('-', '_', (string) ($child['component'] ?? ''));
-            if ($name === '') continue;
+            if ($name === '' || (($data['popup'] ?? false) === true && $name === 'project_related')) continue;
             $params = array_merge(is_array($child['data'] ?? null) ? $child['data'] : [], $shared, [
                 'children' => $child['children'] ?? $child['data']['children'] ?? [],
             ]);

@@ -1257,7 +1257,8 @@
   {
     "_id": "augustinnailtrainer-media",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -2691,7 +2692,8 @@
   {
     "_id": "cekan-web-design",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -3871,7 +3873,8 @@
   {
     "_id": "hartkeepyouthaton-media",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -4943,7 +4946,8 @@
   {
     "_id": "mycreativedesign-media",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -5555,7 +5559,8 @@
   {
     "_id": "prismanord-online-shop",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -6701,7 +6706,8 @@
   {
     "_id": "roundselfie-media",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -6939,7 +6945,7 @@
   {
     "_id": "specialevents-media",
     "settings": {
-      "render": true,
+      "render": false,
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -8736,7 +8742,8 @@
   {
     "_id": "promotionalcampaignstndc-orbit-contest-application",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -8868,7 +8875,8 @@
   {
     "_id": "promotionalcampaignstndc-snikers-contest-application",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -9090,7 +9098,8 @@
   {
     "_id": "vreaualpin-web-maintenance",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {
@@ -15459,7 +15468,8 @@
   {
     "_id": "module-reviste-si-carti-wordpress-plugin",
     "settings": {
-      "render": true,
+      "render": false,
+      "popup": "other-projects",
       "exclude_from_categories": true,
       "appearance": {
         "colors": {

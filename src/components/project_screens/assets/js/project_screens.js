@@ -113,6 +113,10 @@
     document.querySelectorAll('[data-project-screens]').forEach(setup);
   }
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-project-screens]').forEach(setup);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

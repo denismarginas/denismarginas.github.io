@@ -118,6 +118,10 @@
     document.querySelectorAll('[data-project-gallery]').forEach(setup);
   }
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-project-gallery]').forEach(setup);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

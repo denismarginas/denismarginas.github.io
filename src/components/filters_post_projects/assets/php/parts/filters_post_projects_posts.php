@@ -15,7 +15,7 @@ class filters_post_projects_posts
         $excludeBy = $data['exclude_by'] ?? [];
         $filterBy = $data['filter_by'] ?? [];
         $posts = array_filter($posts, fn (array $post): bool =>
-            ($post['settings']['render'] ?? true) !== false
+            (($post['settings']['render'] ?? true) !== false || trim((string) ($post['settings']['popup'] ?? '')) !== '')
             && !post_items_render::is_excluded($post, $excludeBy)
             && post_items_render::passes_filter($post, $filterBy)
         );

@@ -111,6 +111,10 @@
     document.querySelectorAll('[data-screens-viewer]').forEach(setup);
   }
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-screens-viewer]').forEach(setup);
+  });
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

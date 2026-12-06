@@ -430,7 +430,7 @@
         ]
     },
     {
-        "_id": "freelancing-projects",
+        "_id": "other-projects",
         "data": {
             "settings": {
                 "type": "taxonomy",
@@ -442,10 +442,10 @@
                 "listing": false
             },
             "seo": {
-                "title": "Proiecte freelance",
-                "description": "Site-uri, magazine online și proiecte media realizate ca freelancer pentru clienții mei.",
-                "keywords": "denis marginas freelancing projects",
-                "slug": "freelancing-projects",
+                "title": "Alte proiecte",
+                "description": "Site-uri, magazine online și proiecte media mai mici, realizate ca freelancer pentru clienții mei sau la începutul carierei.",
+                "keywords": "denis marginas other projects",
+                "slug": "other-projects",
                 "index": false
             },
             "media": []
@@ -489,7 +489,7 @@
                                 }
                             ],
                             "filter_by": {
-                                "project.employer": "Freelancer"
+                                "settings.popup": "other-projects"
                             },
                             "filters_exclude": [
                                 "post-category"
@@ -515,11 +515,15 @@
                                 }
                             },
                             "filter_by": {
-                                "project.employer": "Freelancer"
+                                "settings.popup": "other-projects"
                             }
                         }
                     }
                 ]
+            },
+            {
+                "component": "project_popups",
+                "data": {}
             }
         ]
     },

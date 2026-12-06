@@ -17,7 +17,7 @@ if (!$postId) {
 $state = platform_load_preview_state();
 
 $scssFlags = $state['compile_scss_flags'];
-if (!empty($scssFlags['compile_scss_everytime'])) {
+if (!empty($scssFlags['compile_scss_everytime']) && !isset($_GET['project_popup'])) {
     PlatformScssBuilder::run($scssFlags);
 }
 
@@ -67,6 +67,21 @@ $structureData = [
 ];
 $pageStructureName = $pageStructureComponent ?: 'page_constructor';
 $seo = $postData['seo'] ?? [];
+
+$popupId = trim((string) ($_GET['project_popup'] ?? ''));
+if ($popupId !== '' && !$notFound) {
+    $GLOBALS['render_target'] = 'preview';
+    $fragment = PlatformComponentRenderer::render('project_popups', [
+        'fragment' => $popupId,
+        'post_current_data' => $postData,
+        'global_content_path' => $globalContentPath,
+        'global_img_path' => $globalImgPath,
+        'global_vid_path' => $globalVidPath,
+    ]);
+    if ($fragment === '') http_response_code(404);
+    echo $fragment;
+    exit;
+}
 
 if ($state['debug_mode']) {
     platform_render_debug_page($pageStructureName, $structureData, $postData, $globalContentPath, $globalImgPath, $globalVidPath);

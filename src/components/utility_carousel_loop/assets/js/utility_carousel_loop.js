@@ -32,6 +32,10 @@
 
   window.CarouselLoop = { init: init };
 
+  document.addEventListener('dm:content', function (event) {
+    event.target.querySelectorAll('[data-carousel-loop]').forEach(init);
+  });
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', start);
   } else {

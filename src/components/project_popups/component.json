@@ -1,0 +1,26 @@
+{
+  "name": "project_popups",
+  "title": "Project Popups",
+  "summary": "Opens projects that have no page of their own in a popup on the page that hosts them.",
+  "description": "Put it once in the content of a page. Posts whose settings have \"popup\": \"<this page's _id>\" get no page of their own (compile skips them) and open in a popup on this page instead. PlatformPathService::post_link sends every link to such a post to <host page>#<post id>, so cards, search and related links open the popup and the URL can be shared. The page HTML only holds an empty popup shell and the list of ids; the project content is fetched when a popup opens (or when a link to it is hovered): in the build it is written as <page>-popups/<id>.html next to the page, in preview it is served by ?_id=<page>&project_popup=<id>. After inserting the content it dispatches a bubbling dm:content event so component scripts set up the new markup. Closing (button, backdrop, Escape, browser back) removes the hash. Optional \"host\" overrides the page id.",
+  "assets": {
+    "php": [
+      "assets/php/project_popups.php"
+    ],
+    "scss": [
+      "assets/scss/**"
+    ],
+    "css": [
+      "assets/css/**"
+    ],
+    "js": [
+      "assets/js/project_popups.js"
+    ]
+  },
+  "dependencies": [
+    "project_page",
+    "utility_appearance_colors",
+    "svg",
+    "theme"
+  ]
+}

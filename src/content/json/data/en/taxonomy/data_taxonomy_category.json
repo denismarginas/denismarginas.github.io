@@ -430,7 +430,7 @@
         ]
     },
     {
-        "_id": "freelancing-projects",
+        "_id": "other-projects",
         "data": {
             "settings": {
                 "type": "taxonomy",
@@ -442,10 +442,10 @@
                 "listing": false
             },
             "seo": {
-                "title": "Freelancing Projects",
-                "description": "Websites, online shops and media projects I built as a freelancer for my own clients.",
-                "keywords": "denis marginas freelancing projects",
-                "slug": "freelancing-projects",
+                "title": "Other Projects",
+                "description": "Smaller websites, online shops and media projects, built as a freelancer for my own clients or early in my career.",
+                "keywords": "denis marginas other projects",
+                "slug": "other-projects",
                 "index": false
             },
             "media": []
@@ -489,7 +489,7 @@
                                 }
                             ],
                             "filter_by": {
-                                "project.employer": "Freelancer"
+                                "settings.popup": "other-projects"
                             },
                             "filters_exclude": [
                                 "post-category"
@@ -515,11 +515,15 @@
                                 }
                             },
                             "filter_by": {
-                                "project.employer": "Freelancer"
+                                "settings.popup": "other-projects"
                             }
                         }
                     }
                 ]
+            },
+            {
+                "component": "project_popups",
+                "data": {}
             }
         ]
     },

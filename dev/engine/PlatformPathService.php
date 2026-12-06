@@ -105,9 +105,28 @@ class PlatformPathService
         return $base === '' ? '' : $base . '/' . self::post_href($slug, $lang);
     }
 
+    private static ?array $popupHosts = null;
+
+    public static function popup_host(string $id): string
+    {
+        if (self::$popupHosts === null) {
+            self::$popupHosts = [];
+            foreach ((self::get_content_types()['post'] ?? []) as $type => $config) {
+                foreach (PlatformDataService::get_all_posts_from_file($type) ?: [] as $post) {
+                    $host = trim((string) ($post['settings']['popup'] ?? ''));
+                    if ($host !== '' && isset($post['_id'])) self::$popupHosts[(string) $post['_id']] = $host;
+                }
+            }
+        }
+        return self::$popupHosts[$id] ?? '';
+    }
+
     public static function post_link(string $slug, ?string $lang = null): string
     {
         $lang = $lang ?? PlatformDataService::get_language();
+
+        $host = self::popup_host($slug);
+        if ($host !== '' && $host !== $slug) return self::post_link($host, $lang) . '#' . rawurlencode($slug);
 
         if (($GLOBALS['render_target'] ?? '') === 'dist') {
             return self::dist_relative_prefix() . self::post_href($slug, $lang);
