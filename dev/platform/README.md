@@ -568,8 +568,9 @@ scrolled into view, highlighted and its field focused.
     are frozen. **Logo**: `logo/logo.webp` fitted in 300×300; an SVG logo (file or inline) is rendered by the browser
     and also kept as `logo/logo.svg`.
   - **Create**: copies the template entry with the new `_id`, title, description, overview, url, colours, dates,
-    media paths and the detected technologies added, `settings.render: false` and
-    `settings.generated: { from, template, at }`; then **Thumbnail** runs `PlatformThumbnailBuilder`.
+    media paths and the detected technologies added and `settings.render: false` (nothing else is added to the
+    entry: where it came from is kept only in `dev/platform/data/generated-projects.json`); then **Thumbnail** runs
+    `PlatformThumbnailBuilder`.
   - **Upload mode** (when a site cannot be opened, e.g. bot protection, analyze falls back to `manual()`: title from
     the domain, all projects as templates, a plain message from `explain()`): screenshots taken in your own browser are
     dropped per page (desktop, phone, and a cover for the home). The browser only pre-scales big files to the target
@@ -614,7 +615,8 @@ scrolled into view, highlighted and its field focused.
     viewport with `Emulation.setDeviceMetricsOverride` (1920 / 420 mobile / 1280), reloads, scrolls once, adds the
     CSS and takes `Page.captureScreenshot` (full page with `captureBeyondViewport`). The images go back to the page and
     through `upload` like hand-made screenshots. While it works the browser shows "is debugging this browser".
-  - **Remove generated project** deletes the entry and its image folder, only for entries with `settings.generated`
+  - **Remove generated project** deletes the entry and its image folder, only for projects listed in
+    `generated-projects.json`
     (or a folder that still holds the `.generated` marker of an unfinished run).
 - **Translate** – `PlatformTranslationBuilder` + `PlatformTranslationService`, params in the workflow `translation`
   section (`default_lang`, `target_langs`, `provider`, `model`, `ollama_url`). What gets translated is edited on the

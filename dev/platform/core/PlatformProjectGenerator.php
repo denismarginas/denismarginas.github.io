@@ -112,6 +112,30 @@ class PlatformProjectGenerator
         ];
     }
 
+    private static function registry_file(): string
+    {
+        return ENGINE_PROJECT_ROOT . '/dev/platform/data/generated-projects.json';
+    }
+
+    private static function registry(): array
+    {
+        $data = is_file(self::registry_file()) ? json_decode((string) file_get_contents(self::registry_file()), true) : null;
+        return is_array($data) ? $data : [];
+    }
+
+    private static function register(string $slug, ?array $info): void
+    {
+        $data = self::registry();
+        if ($info === null) unset($data[$slug]);
+        else $data[$slug] = $info;
+        file_put_contents(self::registry_file(), json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n", LOCK_EX);
+    }
+
+    public static function is_generated(string $slug): bool
+    {
+        return isset(self::registry()[$slug]);
+    }
+
     public static function extension_dir(): string
     {
         return str_replace('/', DIRECTORY_SEPARATOR, ENGINE_PROJECT_ROOT . '/dev/platform/tools/browser-extension');
@@ -155,7 +179,7 @@ class PlatformProjectGenerator
                 'title' => (string) ($post['data']['seo']['title'] ?? $post['_id'] ?? ''),
                 'categories' => array_values((array) ($post['data']['taxonomy']['category'] ?? [])),
                 'render' => ($post['settings']['render'] ?? true) !== false,
-                'generated' => isset($post['settings']['generated']),
+                'generated' => self::is_generated((string) ($post['_id'] ?? '')),
             ];
         }
         usort($out, fn($a, $b) => strcasecmp($a['title'], $b['title']));
@@ -493,10 +517,7 @@ class PlatformProjectGenerator
         $base = str_replace('\\', '/', realpath(self::images_dir($slug)) ?: '');
         $path = str_replace('\\', '/', realpath(ENGINE_PROJECT_ROOT . '/' . ltrim($file, '/')) ?: '');
         if ($slug === '' || $base === '' || $path === '' || !str_starts_with($path, $base . '/') || !is_file($path)) return ['ok' => false, 'message' => 'Image not found in img/projects/' . $slug];
-        $owned = is_file(self::images_dir($slug) . '/.generated');
-        foreach (platform_read_data_file(self::DATA_FILE) ?? [] as $item) {
-            if (($item['_id'] ?? '') === $slug) $owned = isset($item['settings']['generated']);
-        }
+        $owned = is_file(self::images_dir($slug) . '/.generated') || self::is_generated($slug);
         if (!$owned) return ['ok' => false, 'message' => 'Only images of generated projects can be removed here'];
         @unlink($path);
         return ['ok' => true, 'removed' => self::relative($path)];
@@ -657,7 +678,7 @@ class PlatformProjectGenerator
         $host = (string) parse_url($url, PHP_URL_HOST);
 
         $entry['settings']['render'] = false;
-        $entry['settings']['generated'] = ['from' => $url, 'template' => (string) $template['_id'], 'at' => $today];
+        unset($entry['settings']['generated']);
         $colors = [];
         foreach (['primary', 'secondary', 'canvas_primary', 'canvas_secondary'] as $key) {
             $hex = self::hex((string) ($input['colors'][$key] ?? ''));
@@ -695,6 +716,7 @@ class PlatformProjectGenerator
         $items[] = $entry;
         if (!platform_write_data_file(self::DATA_FILE, $items)) return ['ok' => false, 'message' => 'Could not write ' . self::DATA_FILE];
         @unlink(self::images_dir($slug) . '/.generated');
+        self::register($slug, ['from' => $url, 'template' => (string) $template['_id'], 'at' => $today]);
         PlatformDataService::clear_cache();
         return ['ok' => true, 'entry' => $entry, 'edit_url' => platform_content_edit_url('post', 'project', $slug)];
     }
@@ -723,7 +745,7 @@ class PlatformProjectGenerator
         $found = false;
         foreach ($items as $i => $item) {
             if (($item['_id'] ?? '') !== $slug) continue;
-            if (!isset($item['settings']['generated'])) return ['ok' => false, 'message' => 'Only generated projects can be removed here'];
+            if (!self::is_generated($slug) && !isset($item['settings']['generated'])) return ['ok' => false, 'message' => 'Only projects made by Generate → Project can be removed here'];
             array_splice($items, $i, 1);
             $found = true;
             break;
@@ -744,6 +766,7 @@ class PlatformProjectGenerator
             self::rmdir($dir);
             $removedDir = true;
         }
+        if ($found) self::register($slug, null);
         if (!$found && !$removedDir) return ['ok' => false, 'message' => 'Nothing generated with the slug "' . $slug . '"'];
         PlatformDataService::clear_cache();
         return ['ok' => true, 'entry' => $found, 'folder' => $removedDir];
@@ -754,7 +777,7 @@ class PlatformProjectGenerator
         if ($slug === '' || $slug !== self::slugify($slug)) return 'invalid slug';
         foreach (platform_read_data_file(self::DATA_FILE) ?? [] as $item) {
             if (($item['_id'] ?? '') !== $slug) continue;
-            return isset($item['settings']['generated']) ? '' : 'The project ' . $slug . ' already exists';
+            return self::is_generated($slug) || isset($item['settings']['generated']) ? '' : 'The project ' . $slug . ' already exists';
         }
         $dir = self::images_dir($slug);
         if (is_dir($dir) && !is_file($dir . '/.generated') && count(scandir($dir) ?: []) > 2) return 'The folder img/projects/' . $slug . ' already exists';
@@ -820,7 +843,7 @@ class PlatformProjectGenerator
         foreach ($tech as $t) $found[$t['svg']] = $t['group'];
         $rows = [];
         foreach (platform_read_data_file(self::DATA_FILE) ?? [] as $post) {
-            if (isset($post['settings']['generated'])) continue;
+            if (self::is_generated((string) ($post['_id'] ?? ''))) continue;
             $web = (array) ($post['data']['web'] ?? []);
             $score = 0;
             $matched = [];
