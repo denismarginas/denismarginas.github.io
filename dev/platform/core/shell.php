@@ -46,6 +46,7 @@ function platform_menu(): array
             'url'      => '?page=generate&tab=translate',
             'desc'     => 'Generate site artifacts from content data.',
             'children' => [
+                'project'    => ['label' => $get('menu.project', 'Generate Project'), 'icon' => 'web', 'url' => '?page=generate&tab=project', 'desc' => 'Create a project from a live website: screenshots, logo, entry and thumbnail.'],
                 'translate'  => ['label' => $get('menu.translate', 'Generate Translations'), 'icon' => 'translate', 'url' => '?page=generate&tab=translate', 'desc' => 'Synchronise content data across languages.'],
                 'thumbnails' => ['label' => $get('menu.thumbnails', 'Generate Thumbnails'), 'icon' => 'image', 'url' => '?page=generate&tab=thumbnails', 'desc' => 'Build project thumbnails from the screen template.'],
                 'resumes'    => ['label' => $get('menu.resumes', 'Generate Resume Images'), 'icon' => 'resume', 'url' => '?page=generate&tab=resumes', 'desc' => 'Render the resume PDFs to WebP images and thumbnails.'],

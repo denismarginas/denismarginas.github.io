@@ -2,6 +2,7 @@
 
 require __DIR__ . '/core/autoload.php';
 require __DIR__ . '/core/shell.php';
+require __DIR__ . '/components/ai-chat/index.php';
 
 $pages = platform_pages();
 $menu = platform_menu();
@@ -22,6 +23,7 @@ platform_asset('css', 'components/topbar/assets/css/topbar.css');
 platform_asset('css', 'assets/css/platform-admin.css');
 
 $footer = platform_render_footer();
+$aiChat = platform_render_ai_chat();
 
 platform_asset('js', 'assets/js/platform.js');
 platform_asset('js', 'assets/js/parts/platform-utils.js');
@@ -88,6 +90,7 @@ $metaDesc = PlatformData::getString('meta_description');
         </footer>
     </div>
 
+    <?php echo $aiChat; ?>
     <?php echo $jsScripts; ?>
 </body>
 </html>

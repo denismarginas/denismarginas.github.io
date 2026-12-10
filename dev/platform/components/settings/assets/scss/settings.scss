@@ -80,3 +80,50 @@
   gap: var(--platform-gap-sm);
   font-weight: 600;
 }
+
+.platform-settings-ai {
+  display: grid;
+  gap: var(--platform-gap-md);
+  margin-bottom: var(--platform-gap-lg);
+}
+
+.platform-settings-ai .platform-status.is-error {
+  color: var(--platform-color-status-error);
+}
+
+.platform-ai-providers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: var(--platform-gap-md);
+}
+
+.platform-ai-provider {
+  display: grid;
+  gap: var(--platform-gap-sm);
+  padding: var(--platform-padding-md);
+  border: 1px solid var(--platform-item-border);
+  border-radius: var(--platform-radius);
+  background: var(--platform-item-bg);
+}
+
+.platform-ai-provider.is-ready {
+  border-color: var(--platform-border);
+}
+
+.platform-ai-provider-head {
+  display: flex;
+  align-items: center;
+  gap: var(--platform-gap-md);
+}
+
+.platform-ai-provider-head a {
+  margin-left: auto;
+}
+
+.platform-ai-provider .platform-hint {
+  margin: 0;
+}
+
+.platform-ai-provider .platform-input {
+  min-width: 200px;
+}

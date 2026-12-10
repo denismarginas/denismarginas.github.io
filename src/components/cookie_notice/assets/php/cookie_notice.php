@@ -15,7 +15,7 @@ class cookie_notice
         $description = self::str($cfg['description_text'] ?? '');
         if ($description === '') return '';
 
-        $settings = is_array($cfg['settings'] ?? null) ? $cfg['settings'] : [];
+        $settings = is_array($cfg['preferences'] ?? null) ? $cfg['preferences'] : (is_array($cfg['settings'] ?? null) ? $cfg['settings'] : []);
         $settingsLabel = self::str($settings['button_label'] ?? '') ?: 'Cookie settings';
 
         $seo = PlatformDataService::get_data('settings_seo') ?? [];

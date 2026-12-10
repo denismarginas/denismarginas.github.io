@@ -47,7 +47,7 @@ class page_constructor_seo
             . '<meta name="twitter:image" content="' . $url . '">';
     }
 
-    public static function add_seo_to_html(array $seo_data, string $existing_html = ''): string
+    public static function add_seo_to_html(array $seo_data, string $existing_html = '', array $post = []): string
     {
         $html = $existing_html;
 
@@ -63,8 +63,12 @@ class page_constructor_seo
 
         $slug = $seo_data['slug'] ?? '';
         if (!empty($slug)) {
-            $ext = PlatformPathService::link_extension();
-            $html .= '<link rel="canonical" href="' . htmlspecialchars($slug . $ext) . '">';
+            $canonical = PlatformSeoFilesBuilder::canonical((string) ($post['_id'] ?? $slug), $post);
+            if ($canonical !== '') {
+                $canonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
+                $html .= '<link rel="canonical" href="' . $canonical . '">';
+                $html .= '<meta property="og:url" content="' . $canonical . '">';
+            }
             $index = filter_var($seo_data['index'] ?? true, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? true;
             $html .= $index
                 ? '<meta name="robots" content="index, follow">'

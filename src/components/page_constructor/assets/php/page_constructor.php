@@ -18,7 +18,7 @@ class page_constructor extends page_constructor_seo
             $seoFields .= $field;
         }
         if (!empty($seo)) {
-            $seoFields = self::add_seo_to_html($seo, $seoFields);
+            $seoFields = self::add_seo_to_html($seo, $seoFields, is_array($data['post_current_data'] ?? null) ? $data['post_current_data'] : []);
         }
         $seoFields .= PlatformComponentRenderer::render('utility_favicon', ['img_path' => $seo['favicon'] ?? '']);
         $seoFields .= self::share_image_fields($data['post_current_data'] ?? null);

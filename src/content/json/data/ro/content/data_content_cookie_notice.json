@@ -9,17 +9,17 @@
     "page": {
         "button_text": "Politica de confidențialitate"
     },
-    "settings": {
-        "button_label": "Cookie settings",
-        "title": "Cookie settings",
-        "save_text": "Save preferences",
+    "preferences": {
+        "button_label": "Setări cookie-uri",
+        "title": "Setări cookie-uri",
+        "save_text": "Salvează preferințele",
         "necessary": {
-            "title": "Necessary",
-            "text": "Remembers your cookie choice and the light / dark mode. Always on."
+            "title": "Necesare",
+            "text": "Rețin alegerea dumneavoastră privind cookie-urile și modul luminos / întunecat. Mereu active."
         },
         "analytics": {
-            "title": "Analytics",
-            "text": "Google Analytics: anonymous statistics about the pages you visit, used to improve the site."
+            "title": "Statistici",
+            "text": "Google Analytics: statistici anonime despre paginile pe care le vizitați, folosite pentru îmbunătățirea site-ului."
         }
     }
 }

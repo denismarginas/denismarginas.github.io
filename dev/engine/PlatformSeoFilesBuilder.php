@@ -56,6 +56,24 @@ class PlatformSeoFilesBuilder
         return ['ok' => true, 'site_url' => $siteUrl, 'count' => count($entries), 'results' => $results, 'urls' => array_column($entries, 'loc'), 'notes' => $notes];
     }
 
+    public static function canonical(string $id, array $post = []): string
+    {
+        $params = self::params();
+        $base = self::site_url($params);
+        if ($base === '' || $id === '') return '';
+        $content = $post['content'] ?? $post['data']['content'] ?? [];
+        if (is_array($content) && ($content[0]['component'] ?? '') === 'utility_duplicate_content' && !empty($content[0]['data']['post_id'])) {
+            $id = (string) $content[0]['data']['post_id'];
+        }
+        $prefix = PlatformPathService::dist_lang_prefix();
+        $front = (string) (PlatformConfig::getRoutingMappings()['front_post_id'] ?? 'home');
+        if ($params['front_page_as_root'] && $id === $front) return $base . $prefix;
+        $href = PlatformWorkflowService::bool('render', 'html_compile_folder', false)
+            ? PlatformPathService::post_href($id)
+            : $prefix . $id . PlatformPathService::link_extension();
+        return $base . self::encode_path($href);
+    }
+
     public static function maybe_build_after_render(): ?array
     {
         $params = self::params();

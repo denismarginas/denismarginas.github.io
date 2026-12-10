@@ -13,6 +13,7 @@ function platform_render_settings_fragment(string $tab = ''): string
     platform_asset('js', 'components/json-editor/assets/js/parts/json-editor-path.js');
     platform_asset('js', 'components/settings/assets/js/settings.js');
     platform_asset('js', 'components/settings/assets/js/settings-tools.js');
+    platform_asset('js', 'components/settings/assets/js/settings-ai.js');
 
     $tools = PlatformSettings::tools();
 
@@ -35,6 +36,19 @@ function platform_render_settings_fragment(string $tab = ''): string
             </label>
             <span class="platform-hint">FPS, frame times, long tasks and layout shifts on every preview page, with a score. Previews only, never in compiled pages.</span>
             <span class="platform-status" data-settings-tools-status></span>
+        </section>
+
+        <section class="platform-card platform-settings-ai" data-settings-ai>
+            <div class="platform-card-header">
+                <h2 class="platform-card-title"><?php echo PlatformSvg::render(['name' => 'generate', 'size' => 14]); ?> AI Bot</h2>
+                <span class="platform-status" data-ai-status>Loading…</span>
+            </div>
+            <p class="platform-description">Providers for the chat (button at the bottom right of every admin page) and for image generation. API keys are encrypted (<span data-ai-encryption></span>) in <code>dev/dependencies/secrets/</code>, which is ignored by git and never published.</p>
+            <div class="platform-generate-toolbar">
+                <label class="platform-translate-field"><span>Chat provider</span><select class="platform-input" data-ai-default="provider"></select></label>
+                <label class="platform-translate-field"><span>Image provider</span><select class="platform-input" data-ai-default="image_provider"></select></label>
+            </div>
+            <div class="platform-ai-providers" data-ai-providers></div>
         </section>
 
         <div class="platform-settings-layout">

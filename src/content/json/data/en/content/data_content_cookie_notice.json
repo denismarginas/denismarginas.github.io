@@ -9,7 +9,7 @@
     "page": {
         "button_text": "Privacy Policy"
     },
-    "settings": {
+    "preferences": {
         "button_label": "Cookie settings",
         "title": "Cookie settings",
         "save_text": "Save preferences",

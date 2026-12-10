@@ -5535,7 +5535,7 @@
         },
         "data": {
             "seo": {
-                "title": "My Creative Design Media",
+                "title": "Creativ Design Media",
                 "description": "Imagini promoționale pentru My Creative Design.",
                 "slug": "mycreativedesign-media",
                 "index": false
@@ -19475,5 +19475,125 @@
                 ]
             }
         }
+    },
+    {
+        "_id": "reloan-presentation-website",
+        "settings": {
+            "render": false,
+            "exclude_from_categories": false,
+            "appearance": {
+                "colors": {
+                    "primary": "#0d60a4",
+                    "secondary": "#ffffff",
+                    "canvas_primary": "#0d60a4",
+                    "canvas_secondary": "#ffffff"
+                }
+            }
+        },
+        "data": {
+            "seo": {
+                "title": "Site web pentru prezentarea companiei Reloan",
+                "description": "Site web de prezentare pentru Reloan, creat cu WordPress și Elementor Pro, folosind șabloane personalizate din Figma.",
+                "slug": "reloan-presentation-website",
+                "index": false
+            },
+            "date": {
+                "start": "2026-02-25",
+                "end": "2026-03-25",
+                "publish": "2026-03-25"
+            },
+            "project": {
+                "types": [
+                    "presentation website",
+                    "web design"
+                ],
+                "collaboration": [
+                    "Colaborare în echipă"
+                ],
+                "contractors": [
+                    "Mentor Marketing Experts"
+                ],
+                "employer": "Mentor Marketing Experts"
+            },
+            "web": {
+                "platform": [
+                    {
+                        "svg": "wordpress",
+                        "text": "Wordpress"
+                    }
+                ],
+                "technology": [
+                    {
+                        "svg": "html",
+                        "text": "HTML"
+                    },
+                    {
+                        "svg": "css",
+                        "text": "CSS"
+                    },
+                    {
+                        "svg": "js",
+                        "text": "JS"
+                    },
+                    {
+                        "svg": "sql",
+                        "text": "SQL"
+                    },
+                    {
+                        "svg": "php",
+                        "text": "PHP"
+                    },
+                    {
+                        "svg": "jquery",
+                        "text": "jQuery"
+                    }
+                ],
+                "plugins": [
+                    {
+                        "svg": "elementor",
+                        "text": "Elementor Website Builder Pro"
+                    },
+                    {
+                        "svg": "yoast-seo",
+                        "text": "Yoast SEO"
+                    }
+                ],
+                "urls": [
+                    {
+                        "url": "reloan.co.il",
+                        "svg": "web"
+                    }
+                ],
+                "delivery_status": true
+            },
+            "media": {
+                "path": "reloan-presentation-website",
+                "logo": {
+                    "img": "reloan-presentation-website/logo/logo.webp"
+                },
+                "thumbnail": {
+                    "default": "reloan-presentation-website/thumbnail/thumbnail.webp"
+                }
+            },
+            "taxonomy": {
+                "tag": [
+                    "web"
+                ],
+                "category": [
+                    "Web Projects"
+                ]
+            }
+        },
+        "content": [
+            {
+                "component": "project_page",
+                "data": {
+                    "overview": {
+                        "text": "Site web de prezentare pentru ReLoan, cu secțiuni dedicate consultării privind ipotecile, consolidării împrumuturilor, ipotecilor inverse și poveștile de succes ale clienților. Oferă informații despre colaborarea cu mai multe instituții financiare, un flux de lucru pas cu pas și un formular de contact pentru obținerea de sfaturi financiare."
+                    }
+                },
+                "children": []
+            }
+        ]
     }
 ]

@@ -96,8 +96,25 @@ Type config keys:
 | `global_content_path` / `_img_path` / `_vid_path` | base media folders passed to every component of that type   |
 | `post_types` (taxonomy)               | which post types use the taxonomy                                       |
 | `title_path`                          | where the admin listing reads the title (dot path)                      |
+| `popup` (post, with `routable: false`) | `_id` of the default page that opens the entries in a popup (§3.5)     |
 
 Routable = rendered to its own HTML page, listed in the sitemap and in search.
+
+### 3.5 Popup entries
+
+Entries without a page of their own open in a popup through the `project_popups` component, placed once in a page's content.
+
+- **Own popups** – an entry with `settings.popup: "<page _id>"` belongs to that page only (e.g. `other-projects`).
+  Links go to `<page>#<id>`; the fragments are written to `<page>-popups/<id>.html` next to the page.
+- **Shared popups** – every entry of a post type with `"routable": false` and `"popup": "<page _id>"` (projects →
+  `projects`) that has no `settings.popup` and no `settings.render: false`. Links go to `<popup page>#<id>`; every
+  page with `project_popups` (the project categories, home, experience, search) can open them in place. The fragments
+  are rendered once per output folder into `popups/<id>.html` (`dist/popups/`, `dist/category/popups/`, …), so relative
+  links and media paths match the pages of that folder. `"shared": false` on the block turns them off for that page.
+- A click on a link whose hash is a known id opens the popup without leaving the page (new-tab clicks are left alone);
+  hovering a link prefetches the fragment. In preview the fragments come from `?_id=<page>&project_popup=<id>`.
+- They are in search like routable entries (unless `settings.render: false` or `settings.search: false`), never in the
+  sitemap. Bulk render deletes their old pages (`dist/project/<id>.html`) and preview no longer writes them.
 
 ### 3.2 Entry shape
 
@@ -382,7 +399,7 @@ An inline script with `data-hoist` is moved as it is.
 
 ### 6.6 Bulk render — `api/compile-html.php` (Render → HTML Bulk Render)
 
-Runs the same pipeline for every entry of every post type, routable collection and taxonomy, writes
+Runs the same pipeline for every entry of every routable post type, routable collection and taxonomy, writes
 `dist/…` for every static language, removes leftover `dist/<lang>/` and `dist/i18n/<lang>/` of frontend languages (§3.4), then
 rebuilds the SEO files when `seo_files.build_on_html_render` is on. Requires `render.html_compile`.
 
@@ -492,6 +509,8 @@ The content menu is built from `data_settings_types.json`, so a new content type
 | `compile-html.php`       | POST           | bulk render to dist                                                        |
 | `generate-seo-files.php` | POST           | sitemap.xml + robots.txt                                                   |
 | `generate-thumbnails.php`| GET/POST       | project thumbnail state / generate one                                     |
+| `generate-project.php`   | GET/POST       | capture tools state, templates / install, analyze, capture, analyze_data (from the extension), logo, upload (raw image body), images, delete_image, create, thumbnail, remove |
+| `ai.php`                 | GET/POST       | AI settings and providers / settings, key, models, test, chat, resume, image |
 | `generate-resumes.php`   | GET/POST       | resume state / save images rendered by pdf.js                              |
 | `translate-data.php`     | GET/POST       | language config / run the translation                                      |
 | `cards.php`              | GET/POST       | node-graph canvas state (`data/cards.json`)                                |
@@ -525,7 +544,7 @@ scrolled into view, highlighted and its field focused.
 - **SEO files** – `sitemap.xml` and `robots.txt` in `dist/`, same urls as the bulk render. Leaves out
   `settings.render: false`, the 404 and search pages, `seo.index: false` (unless `include_noindex`) and pages that
   only duplicate another (`utility_duplicate_content`, e.g. `index` → `home`).
-- **Search index** – one row per routable entry: title (seo title → title → `_id`), plain-text description,
+- **Search index** – one row per routable entry and per shared popup entry (§3.5): title (seo title → title → `_id`), plain-text description,
   dist url, type. Rendered hidden by the `search` component and filtered in the browser.
 - **Thumbnails** – for each project with `settings.render`, the website screenshots (or media images) are
   cover-fitted into three tilted screen masks from `dev/platform/assets/img/project_thumbnail`, clipped and topped
@@ -533,6 +552,70 @@ scrolled into view, highlighted and its field focused.
 - **Resume images** – the browser renders each resume PDF page with pdf.js
   (`components/generate/assets/vendor/pdfjs`), the API saves the WebP image + thumbnail and updates the resume
   collection entry.
+- **Project from a website** (Generate → Project, `core/PlatformProjectGenerator.php`, `api/generate-project.php`) –
+  `tools/site-capture/capture.mjs` drives Microsoft Edge / Chrome headless through `playwright-core`
+  (installed with Node.js by `require/install-site-capture.bat` into `dev/dependencies/node` and
+  `dev/dependencies/site-capture`; the **Install capture tools** button runs it). PHP calls it through
+  `PlatformProcess::run` with a JSON job on stdin and converts every PNG to WebP with GD.
+  - **Analyze**: title, description, `og:site_name`, `theme-color`, logo candidates (header `img` / inline `svg` with
+    "logo" or linking home), icons, colours, page text, links of the page and of `sitemap_index.xml` / `sitemap.xml`.
+    Technologies are detected from the HTML (`TECH` patterns: WordPress, Elementor, WooCommerce, Yoast…) and every
+    project is scored against them (platform ×4, plugins ×3, technology ×1, Web Projects, "presentation", newer) to
+    suggest a template. Title = brand + the type words of the template title (`Reloan` + `Presentation Website`).
+  - **Capture** (one request per page, home first): `web/website/desktop/web-NN.webp` (1920px viewport, full page,
+    cut at 16000px), `web/website/phone/web_phone_0.webp` / `web-phone-NN.webp` (420×1000) and for the home
+    `web/website/desktop/web_desktop_0.webp` (1280×720). The page is scrolled once to load lazy images, animations
+    are frozen. **Logo**: `logo/logo.webp` fitted in 300×300; an SVG logo (file or inline) is rendered by the browser
+    and also kept as `logo/logo.svg`.
+  - **Create**: copies the template entry with the new `_id`, title, description, overview, url, colours, dates,
+    media paths and the detected technologies added, `settings.render: false` and
+    `settings.generated: { from, template, at }`; then **Thumbnail** runs `PlatformThumbnailBuilder`.
+  - **Upload mode** (when a site cannot be opened, e.g. bot protection, analyze falls back to `manual()`: title from
+    the domain, all projects as templates, a plain message from `explain()`): screenshots taken in your own browser are
+    dropped per page (desktop, phone, and a cover for the home). The browser only pre-scales big files to the target
+    width as WebP so they fit `post_max_size`; `save_upload()` (raw body, `?action=upload&slug=&slot=&index=`) does the
+    real work with GD: desktop 1920px wide (full height, cut at 16000), phone 420px cut at 1000, cover exactly
+    1280×720 (crop from the top; made from the home desktop screenshot when no cover is given), logo fitted in 300×300.
+    An uploaded SVG logo is drawn on a canvas in the browser (GD cannot read SVG) and also kept as `logo/logo.svg`.
+  - **Flow**: Analyze → choose pages (limit by kind, guessed from the template title: presentation / landing 10 desktop
+    + 5 phone, online shop 20 + 10, other no limit; phone shots are taken for the first N pages) → **Get screenshots**
+    → **gallery** (`images`, click for a full-size lightbox, × calls `delete_image`, only inside the generated
+    project's folder) → **Create** (entry, thumbnail, then the translation of `data_post_project.json` to every target
+    language through `api/translate-data.php`, skipped when the provider is not running) → the post editor opens.
+    "Stop to review pages and screenshots" off runs everything after Analyze without stopping.
+  - **Capture settings** (`dev/platform/data/generate-project.json`, panel "Capture settings", saved on change, used by
+    the headless browser, the Chrome extension and uploads): desktop first photo of the home (`cover`, 1280×720,
+    `web_desktop_0`), phone first photo of the home (`phone_first`, 420×1000, cut from the top of the home phone capture
+    as `web_phone_0`; the home slices start below it), desktop width and max height
+    (1920 × full page up to 16000), phone width / height and *split* (420 × 1000: the phone page is captured full height
+    and cut into slices; a last piece shorter than the height is dropped, a page shorter than one slice keeps one image;
+    slices are numbered `web_phone_0`, `web-phone-02`… across pages and count against the phone limit), WebP quality
+    for screenshots and for the logo (0–100, default 35, used by every write of this tool), limits per kind,
+    and the page clean-up: *freeze header* (a fixed / sticky bar at the top becomes absolute / relative so it appears
+    once at the top, like GoFullPage), *hide fixed* (other fixed elements), *hide widgets* (selector list), your CSS and
+    your JavaScript (run in the page as an async function after the CSS; the headless browser bypasses CSP for it).
+  - **Colours**: the four `settings.appearance.colors` as hex: `primary` (theme-color / buttons), `secondary` (text on
+    primary), `canvas_primary` (the solid background behind the logo), `canvas_secondary` (header link colour when it
+    has a 3:1 contrast with the canvas, otherwise dark / white).
+  - **CSS before screenshots**: added to every page after it settles. "Hide common floating widgets" adds selectors
+    for WhatsApp / chat buttons, accessibility toolbars, back-to-top and cookie banners; your own CSS goes in the
+    textarea (both remembered in `localStorage`).
+  - **When the browsers are refused** analyze tries, in order: a visible Edge window (`headed`), a plain download of
+    the homepage with PHP curl and an honest `PortfolioCMS` user agent (`fetch_page`: DOM parsing of title,
+    description, links, header logo with its bytes, `--e-global-color-*` from inline styles and Elementor `post-*.css`,
+    sitemap), and Gemini with the `url_context` tool (`ai_read` / `PlatformAi::read_url`, needs the Gemini key): Google
+    opens the page and returns brand, SEO description, overview, technologies and colours (colours may be an estimate).
+    Screenshots then come from the extension or from uploads.
+  - **Browser extension fallback** (`tools/browser-extension`, Manifest V3, loaded unpacked once): when the headless
+    browser is refused, the admin page asks the extension (through `bridge.js`, a content script on
+    `portfolio-cms.local` / `127.0.0.1` / `localhost`, with `window.postMessage`) to do the same in a normal window of
+    your own browser: `analyze` opens the page, runs the same extraction as `capture.mjs` (plus SVG logo markup and
+    image logos as data URLs) and sends it to `analyze_data`; `shots` attaches `chrome.debugger` to that tab, sets the
+    viewport with `Emulation.setDeviceMetricsOverride` (1920 / 420 mobile / 1280), reloads, scrolls once, adds the
+    CSS and takes `Page.captureScreenshot` (full page with `captureBeyondViewport`). The images go back to the page and
+    through `upload` like hand-made screenshots. While it works the browser shows "is debugging this browser".
+  - **Remove generated project** deletes the entry and its image folder, only for entries with `settings.generated`
+    (or a folder that still holds the `.generated` marker of an unfinished run).
 - **Translate** – `PlatformTranslationBuilder` + `PlatformTranslationService`, params in the workflow `translation`
   section (`default_lang`, `target_langs`, `provider`, `model`, `ollama_url`). What gets translated is edited on the
   Translate tab and saved in `dev/platform/data/translations/rules.json`: `skip_keys` (keys kept as they are, with
@@ -561,6 +644,25 @@ scrolled into view, highlighted and its field focused.
     steps, shows progress and can stop. The file is written when all its texts are done.
 
 ---
+
+## 10b. AI Bot
+
+- **Settings → AI Bot** (`components/settings/assets/js/settings-ai.js`, `api/ai.php`): API keys, chat / image
+  provider and models (**Load models** asks the provider for its list, **Test** sends one message). Non-secret settings
+  are in `dev/platform/data/ai.json`. Keys are in `dev/dependencies/secrets/ai.json` (`PlatformSecrets`), encrypted
+  with Windows DPAPI through PowerShell (only your Windows account can read them; AES with a local key file on other
+  systems); the folder is ignored by git and never published.
+- Providers (`PlatformAi::PROVIDERS`): `gemini` (own API), `anthropic` (Messages API), and the OpenAI-style
+  `/chat/completions` for `deepseek`, `openai` and `ollama` (local, no key). Images: Gemini image models
+  (`generateContent` with `responseModalities: IMAGE`) or OpenAI `/images/generations`.
+- **Chat** (`components/ai-chat`, on every admin page, `Ctrl+I`): the conversation is kept in `localStorage`
+  (`dm-ai-chat`) and sent with every request, with the current admin page (`page`, `tab`, `kind`, `type`, `_id`) as
+  context. Messages are stored in one neutral format (`user` / `assistant` with `calls` / `tool` with `results`) and
+  converted per provider; Gemini parts are kept as returned (`gemini_parts`) so thought signatures go back unchanged.
+- Tools (`PlatformAiTools`): **Ask** – `list_content_types`, `list_entries`, `get_entry`, `list_components`,
+  `get_component`, `analyze_website`, `open_project_generator`, `preview_link`. **Agent** adds `save_entry`,
+  `add_content_type` and `generate_image`. Read tools run on the server in a loop (max 8 steps); a write tool stops the
+  loop and is shown as a card with **Apply / Cancel**; `resume` runs the applied ones and continues.
 
 ## 11. How to …
 

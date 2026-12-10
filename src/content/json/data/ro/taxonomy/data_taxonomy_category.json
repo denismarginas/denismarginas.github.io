@@ -523,7 +523,7 @@
             },
             {
                 "component": "project_popups",
-                "data": {}
+                "data": []
             }
         ]
     },
